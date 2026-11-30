@@ -457,6 +457,10 @@ class AshroLivingHandler(BaseHTTPRequestHandler):
                     mime_type = "text/css; charset=utf-8"
                 elif str(file_path).endswith(".js"):
                     mime_type = "application/javascript; charset=utf-8"
+                elif str(file_path).endswith(".xml"):
+                    mime_type = "application/xml; charset=utf-8"
+                elif str(file_path).endswith(".txt"):
+                    mime_type = "text/plain; charset=utf-8"
 
                 with open(file_path, "rb") as f:
                     content = f.read()

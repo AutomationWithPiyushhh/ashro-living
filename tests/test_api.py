@@ -175,5 +175,19 @@ class TestAshroLivingCore(unittest.TestCase):
         import backend.notifications as notifications
         notifications.notify_admin_kyc(approved, async_mode=False)
 
+    def test_seo_files_exist(self):
+        from pathlib import Path
+        from backend.config import FRONTEND_DIR
+        sitemap = FRONTEND_DIR / "sitemap.xml"
+        robots = FRONTEND_DIR / "robots.txt"
+        self.assertTrue(sitemap.exists(), "sitemap.xml must exist in frontend directory")
+        self.assertTrue(robots.exists(), "robots.txt must exist in frontend directory")
+        with open(sitemap, "r") as f:
+            content = f.read()
+            self.assertIn("https://ashro-living.onrender.com/", content)
+        with open(robots, "r") as f:
+            content = f.read()
+            self.assertIn("Sitemap:", content)
+
 if __name__ == '__main__':
     unittest.main()

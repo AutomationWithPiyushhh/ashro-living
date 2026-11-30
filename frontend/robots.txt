@@ -1,0 +1,16 @@
+# robots.txt for Ashro Living / Bhagwati PG Group Ahmedabad
+User-agent: *
+Allow: /
+Allow: /#locations
+Allow: /#rooms
+Allow: /#facilities
+Allow: /#faq
+Allow: /#contact
+Allow: /sitemap.xml
+
+# Protect internal portals and APIs from index bloat
+Disallow: /admin
+Disallow: /resident
+Disallow: /api/
+
+Sitemap: https://ashro-living.onrender.com/sitemap.xml
