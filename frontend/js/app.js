@@ -139,37 +139,14 @@ function renderRooms(rooms) {
     }
 
     container.innerHTML = rooms.map(room => {
-        const features = room.features || [];
-        const bedsLabel = room.available_beds > 0 ? `${room.available_beds} suites available` : 'Waitlist Only';
-
         return `
-            <div class="residence-card" data-id="${room.id}">
-                <div class="residence-img-box">
-                    <img src="${room.cover_image}" alt="${room.name}" class="residence-img" loading="lazy">
-                    <span class="residence-tag-top">${room.property_area}, Amdavad</span>
-                    <span class="residence-beds-left">${bedsLabel}</span>
-                </div>
-                <div class="residence-content">
-                    <span class="residence-category">${room.tag || room.room_type}</span>
+            <div class="marian-room-card" data-id="${room.id}" onclick="openRoomDetails(${room.id})">
+                <img src="${room.cover_image}" alt="${room.name}" class="marian-room-img" loading="lazy">
+                <div class="marian-room-body">
                     <h3>${room.name}</h3>
-                    <p class="residence-desc">${room.description}</p>
-                    <div class="residence-specs-line">
-                        <span class="spec-badge">${room.size_sqft} sq.ft</span>
-                        <span class="spec-badge">${room.washroom_type}</span>
-                        ${features.slice(0, 2).map(f => `<span class="spec-badge">${f}</span>`).join('')}
-                    </div>
-                    <div class="residence-price-row">
-                        <div class="price-display">
-                            ${formatINR(room.price_monthly)}<span> / month</span>
-                        </div>
-                        <div style="display: flex; gap: 8px;">
-                            <button class="btn-secondary" style="padding: 8px 14px; font-size: 11px;" onclick="openRoomDetails(${room.id})">
-                                Details
-                            </button>
-                            <button class="btn-primary" style="padding: 8px 16px; font-size: 11px;" onclick="openReserveModal(${room.id})">
-                                Reserve &rarr;
-                            </button>
-                        </div>
+                    <div class="marian-room-meta">
+                        <span><strong>${formatINR(room.price_monthly)}</strong> / month</span>
+                        <span>${room.property_area}</span>
                     </div>
                 </div>
             </div>

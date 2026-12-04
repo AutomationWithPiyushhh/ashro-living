@@ -232,93 +232,56 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
-    <!-- Announcement Bar -->
-    <div class="announcement-bar">
-        <span class="promo-pill">Zero Brokerage</span>
-        <span>Best PG in Amdavad for Students &amp; Working Professionals &bull; Food &amp; Wi-Fi Included</span>
-    </div>
-
     <!-- Navigation Header -->
     <header>
         <div class="brand-wrapper">
-            <a href="/" class="brand-logo">Ashro Living</a>
-            <span class="brand-subline">PG &bull; Amdavad</span>
+            <a href="/" class="brand-logo">Bhagwati PG</a>
+            <span class="brand-subline">Ahmedabad</span>
         </div>
 
         <ul class="nav-menu">
-            <li><a href="#locations">Our PGs in Amdavad</a></li>
-            <li><a href="#rooms">Rooms &amp; Rent</a></li>
-            <li><a href="#area-guide">Area Guide</a></li>
-            <li><a href="#facilities">What is Included</a></li>
-            <li><a href="#upcoming">Opening Soon</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Contact &amp; Address</a></li>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#dining">Meals</a></li>
+            <li><a href="#locations">Branches</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
 
         <div class="nav-actions">
-            <!-- Single Sign In Action -->
-            <button class="btn-auth" onclick="openAuthModal()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <button class="btn-secondary" style="padding: 9px 18px; font-size: 13px;" onclick="openAuthModal()">
                 <span id="navAuthLabel">Sign In</span>
             </button>
-
-            <!-- Book a Visit CTA -->
-            <button class="btn-primary" onclick="openVisitModal()">Book a Visit</button>
+            <button class="btn-primary" onclick="openVisitModal()">Book Online</button>
         </div>
     </header>
 
-    <!-- Hero Section (Optimized for Top Ahmedabad Search Ranking) -->
-    <section class="hero-section">
-        <div class="hero-inner">
-            <div class="hero-trust-badge">
-                <span class="stars">★★★★★</span>
-                <span>Rated 4.9/5 by 190+ Residents &bull; Zero Brokerage</span>
-            </div>
-            <span class="hero-tag">Bhagwati PG Group &bull; Vastral &bull; Naroda &bull; Rabari Colony Metro</span>
-            <h1>Best PG in Ahmedabad with Food.<br><em>Premium Co-Living by Bhagwati PG Group.</em></h1>
-            <p>Looking for the top-rated paying guest (PG) in Ahmedabad? We offer fully furnished AC single and sharing rooms in Vastral, Naroda, and Rabari Colony Metro. Rent includes 3 nutritious home-cooked meals, 100 Mbps optical fiber Wi-Fi, daily housekeeping, 100% refundable deposit, and zero brokerage.</p>
-            <div class="hero-actions">
-                <a href="#rooms" class="btn-primary" style="padding: 14px 34px;">Explore Available Rooms &rarr;</a>
-                <button class="btn-secondary" style="color: #FFF; border-color: rgba(255,255,255,0.4);" onclick="openVisitModal()">
-                    Schedule a PG Visit
-                </button>
-                <a href="https://wa.me/919876543210?text=Hi%20Bhagwati%20PG%20Group,%20I%20am%20looking%20for%20a%20PG%20room%20in%20Ahmedabad" target="_blank" rel="noopener" class="btn-whatsapp" style="padding: 12px 22px; font-size: 13px;">
-                    WhatsApp Concierge &rarr;
-                </a>
-            </div>
-            <!-- High-Priority Local Trust Stats -->
-            <div class="hero-stats-row">
-                <div class="stat-item">
-                    <strong>🍲 3 Meals Daily</strong>
-                    <span>Nutritious Gujarati &amp; North Indian Food</span>
-                </div>
-                <div class="stat-item">
-                    <strong>🚇 2 Min to Metro &amp; BRTS</strong>
-                    <span>Rabari Colony Metro &bull; Naroda Gam BRTS</span>
-                </div>
-                <div class="stat-item">
-                    <strong>🔒 Zero Brokerage</strong>
-                    <span>Direct Owner &bull; 100% Refundable Deposit</span>
-                </div>
-            </div>
+    <!-- Hero Section -->
+    <section class="marian-hero">
+        <h1>TOP PG IN AHMEDABAD</h1>
+        <p class="marian-hero-sub">Bhagwati PG Group</p>
+        <div class="marian-hero-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
         </div>
     </section>
 
-    <!-- Quick Search & Filter Widget -->
-    <div class="search-container">
+    <!-- Floating Booking / Room Search Bar -->
+    <div class="marian-booking-bar">
         <div class="input-block">
-            <label>Select PG Location in Amdavad</label>
+            <label>Branch Location:</label>
             <select id="searchLocation">
-                <option value="">All 3 PGs (Vastral, Naroda, Rabari Colony)</option>
+                <option value="">All Branches (Vastral, Naroda, Metro)</option>
             </select>
         </div>
         <div class="input-block">
-            <label>Room Sharing Type</label>
+            <label>Room Type:</label>
             <select id="searchRoomType">
                 <option value="all">All Room Types</option>
                 <option value="Single Private Room">Single Room (Private)</option>
@@ -327,551 +290,203 @@
             </select>
         </div>
         <div class="input-block">
-            <label>Expected Move-in Date</label>
+            <label>Move-in Date:</label>
             <input type="date" id="searchMoveInDate">
         </div>
-        <button class="btn-primary" onclick="applySearchFilters()" style="height: 48px;">
-            Find Rooms
+        <button class="btn-primary" onclick="applySearchFilters()" style="height: 46px; padding: 0 30px;">
+            Book Now
         </button>
     </div>
 
-    <!-- Active PG Locations in Amdavad (Bhagwati PG Group 01, 02, 03) -->
-    <section id="locations" class="locations-ribbon">
-        <div style="text-align: center; max-width: 760px; margin: 0 auto 36px;">
-            <span class="section-eyebrow">Find Your Nearest PG &bull; Bhagwati PG Group</span>
-            <h2 style="font-size: 34px; margin-bottom: 8px;">Our 3 Operating PG Branches in Amdavad</h2>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Prime locations in Eastern &amp; Northern Ahmedabad near Metro Stations, BRTS, and SP Ring Road. Tap any branch for instant Google Maps directions or a campus visit.</p>
-            <button class="btn-secondary" onclick="openExploreMapModal()" style="font-size: 12px; padding: 8px 18px;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-                🗺️ View All 3 Branches on Map
-            </button>
+    <!-- About Section -->
+    <section id="about" class="marian-about">
+        <div class="marian-about-media">
+            <div class="marian-about-gold-box"></div>
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80" alt="Bhagwati PG Living Room" class="marian-about-img" loading="lazy">
+            <div class="marian-about-badge">
+                <strong>3 Operating Branches<br>in Ahmedabad</strong>
+            </div>
         </div>
-        <div class="locations-grid">
-            <!-- Branch 1: Bhagwati PG Group 01 (Rabari Colony Metro) -->
-            <div class="location-card" id="branch-group-01">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-                    <span class="location-status-tag active">Group 01 &bull; Open</span>
-                    <span class="transit-pill">🚇 2 Min to Metro Pillar 118</span>
-                </div>
-                <h3>Bhagwati PG Group 01</h3>
-                <div style="font-size: 12px; font-weight: 600; color: var(--accent-cocoa); margin-bottom: 8px;">Rabari Colony Metro &bull; Amraiwadi</div>
-                <p><strong>Address:</strong> Opposite Metro Pillar 118, Rabari Colony Metro Station, Amraiwadi, Khokhra, Amdavad 380026.</p>
-                
-                <!-- Interactive Google Map Box -->
-                <div class="location-map-embed">
-                    <iframe 
-                        title="Bhagwati PG Group 01 Google Map"
-                        src="https://maps.google.com/maps?q=Rabari+Colony+Metro+Station+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                        loading="lazy" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
 
-                <div class="proximity-tags">
-                    <span class="prox-item">🚇 Rabari Colony Metro (200m)</span>
-                    <span class="prox-item">🚆 Kalupur Stn (10 min via Metro)</span>
-                    <span class="prox-item">🏢 Khokhra &amp; Soni ni Chali</span>
-                </div>
-
-                <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+01+Rabari+Colony+Ahmedabad" target="_blank" rel="noopener" class="btn-map-dir">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        Get Google Maps Directions &rarr;
-                    </a>
-                    <div style="display: flex; gap: 8px;">
-                        <a href="tel:9876543210" class="btn-secondary" style="flex: 1; padding: 7px 10px; font-size: 11px; text-align: center;">
-                            Call Manager
-                        </a>
-                        <button class="btn-primary" style="flex: 1.2; padding: 7px 12px; font-size: 11px;" onclick="openVisitModal('rabari')">
-                            Visit Today
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Branch 2: Bhagwati PG Group 02 (Vastral) -->
-            <div class="location-card" id="branch-group-02">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-                    <span class="location-status-tag active">Group 02 &bull; Open</span>
-                    <span class="transit-pill">🛣️ Near SP Ring Road &amp; Odhav</span>
-                </div>
-                <h3>Bhagwati PG Group 02</h3>
-                <div style="font-size: 12px; font-weight: 600; color: var(--accent-cocoa); margin-bottom: 8px;">Vastral &bull; SP Ring Road</div>
-                <p><strong>Address:</strong> Near Nirant Cross Road &amp; Rajendra Park Road, SP Ring Road, Vastral, Amdavad 382418.</p>
-                
-                <!-- Interactive Google Map Box -->
-                <div class="location-map-embed">
-                    <iframe 
-                        title="Bhagwati PG Group 02 Google Map"
-                        src="https://maps.google.com/maps?q=Nirant+Cross+Road+Vastral+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                        loading="lazy" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-
-                <div class="proximity-tags">
-                    <span class="prox-item">🛣️ 2 Min to SP Ring Road</span>
-                    <span class="prox-item">🏭 Odhav GIDC &amp; Rajendra Park</span>
-                    <span class="prox-item">🚌 Nikol &amp; Eastern Ring Road</span>
-                </div>
-
-                <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+02+Vastral+Ahmedabad" target="_blank" rel="noopener" class="btn-map-dir">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        Get Google Maps Directions &rarr;
-                    </a>
-                    <div style="display: flex; gap: 8px;">
-                        <a href="tel:9876543210" class="btn-secondary" style="flex: 1; padding: 7px 10px; font-size: 11px; text-align: center;">
-                            Call Manager
-                        </a>
-                        <button class="btn-primary" style="flex: 1.2; padding: 7px 12px; font-size: 11px;" onclick="openVisitModal('vastral')">
-                            Visit Today
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Branch 3: Bhagwati PG Group 03 (Naroda) -->
-            <div class="location-card" id="branch-group-03">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-                    <span class="location-status-tag active">Group 03 &bull; Open</span>
-                    <span class="transit-pill">🚌 1 Min to Naroda Gam BRTS</span>
-                </div>
-                <h3>Bhagwati PG Group 03</h3>
-                <div style="font-size: 12px; font-weight: 600; color: var(--accent-cocoa); margin-bottom: 8px;">Naroda &bull; Galaxy Cinema &bull; Kathwada</div>
-                <p><strong>Address:</strong> Near Galaxy Cinema &amp; Naroda Gam BRTS, Naroda-Dehgam Road, Kathwada, Naroda, Amdavad 382330.</p>
-                
-                <!-- Interactive Google Map Box -->
-                <div class="location-map-embed">
-                    <iframe 
-                        title="Bhagwati PG Group 03 Google Map"
-                        src="https://maps.google.com/maps?q=Galaxy+Cinema+Naroda+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                        loading="lazy" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-
-                <div class="proximity-tags">
-                    <span class="prox-item">🚌 1 Min to Naroda Gam BRTS</span>
-                    <span class="prox-item">🎬 Near Galaxy Cinema &amp; Kathwada</span>
-                    <span class="prox-item">🚏 Krishna Nagar GSRTC Bus Stand</span>
-                </div>
-
-                <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+03+Naroda+Ahmedabad" target="_blank" rel="noopener" class="btn-map-dir">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        Get Google Maps Directions &rarr;
-                    </a>
-                    <div style="display: flex; gap: 8px;">
-                        <a href="tel:9876543210" class="btn-secondary" style="flex: 1; padding: 7px 10px; font-size: 11px; text-align: center;">
-                            Call Manager
-                        </a>
-                        <button class="btn-primary" style="flex: 1.2; padding: 7px 12px; font-size: 11px;" onclick="openVisitModal('naroda')">
-                            Visit Today
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <div class="marian-about-copy">
+            <span class="marian-eyebrow">About our PG</span>
+            <h2>A comfortable stay from day one</h2>
+            <p>Bhagwati PG Group offers clean, fully furnished rooms for students and working professionals across Vastral, Naroda, and Rabari Colony Metro.</p>
+            <p>Your monthly rent includes three daily home-cooked meals, high-speed Wi-Fi, daily housekeeping, and 24/7 security with zero brokerage.</p>
+            <a href="#rooms" class="btn-primary" style="margin-top: 8px;">Learn More &rsaquo;</a>
         </div>
     </section>
 
-    <!-- Available Rooms Catalog -->
-    <section id="rooms">
-        <div class="section-head">
-            <span class="section-eyebrow">Transparent Pricing &bull; Zero Brokerage</span>
-            <h2>Available Rooms &amp; Monthly Rent</h2>
-            <p>Every room comes with a soft bed, mattress, personal study desk, lockable wardrobe, attached washroom, and daily cleaning. Rent includes your daily food and Wi-Fi.</p>
+    <!-- Our Rooms Section -->
+    <section id="rooms" class="marian-rooms-section">
+        <div class="marian-title-wrap">
+            <span class="marian-watermark">Our Rooms</span>
+            <h2>Our Rooms</h2>
         </div>
 
-        <!-- Filter Row -->
-        <div class="filter-row">
-            <div class="category-pills">
-                <button class="category-pill active" onclick="setRoomTypeFilter('all', this)">All Rooms</button>
-                <button class="category-pill" onclick="setRoomTypeFilter('Single Private Room', this)">Single Private Room</button>
-                <button class="category-pill" onclick="setRoomTypeFilter('Double Sharing', this)">2 Sharing Room</button>
-                <button class="category-pill" onclick="setRoomTypeFilter('Studio Living', this)">Studio Room (Balcony)</button>
-            </div>
-            <div style="font-size: 13px; color: var(--text-muted);" id="residenceCounterText">
-                Showing available rooms
-            </div>
-        </div>
-
-        <!-- Rooms List Grid -->
-        <div class="rooms-list" id="roomsContainer">
+        <div class="marian-rooms-grid" id="roomsContainer">
             <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
-                Loading available rooms in Amdavad...
+                Loading available rooms...
             </div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="btn-primary" onclick="openVisitModal()">Schedule a Visit &rsaquo;</button>
         </div>
     </section>
 
-    <!-- High-Impact Ahmedabad Local SEO Area Guide Section -->
-    <section id="area-guide" style="background: var(--bg-surface); padding: 70px 6%; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
-        <div style="max-width: 1200px; margin: 0 auto;">
-            <div class="section-head" style="text-align: center; max-width: 820px; margin: 0 auto 40px;">
-                <span class="section-eyebrow">Ahmedabad Neighborhood &amp; Commute Guide</span>
-                <h2>Why Bhagwati PG Group is Ranked #1 in Ahmedabad</h2>
-                <p>Strategically situated in Ahmedabad’s highest-demand student and employment corridors. Choose the best PG branch matching your college, coaching institute, or corporate office commute.</p>
+    <!-- Alternating Feature Sections -->
+    <section id="dining" class="marian-feature-wrap">
+        <!-- Block 1: Homemade Meals -->
+        <div class="marian-feature-row">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80" alt="Homemade Meals Dining" class="marian-feature-photo" loading="lazy">
+            <div class="marian-feature-card">
+                <span class="marian-eyebrow">Our Dining</span>
+                <h3>Homemade Meals</h3>
+                <p>Fresh breakfast, lunch, and dinner prepared daily in our clean kitchen. Enjoy proper Gujarati and North Indian home food included in your monthly rent.</p>
+                <button class="btn-secondary" onclick="openVisitModal()">Learn More &rsaquo;</button>
             </div>
+        </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
-                <!-- Card 1: Vastral & SP Ring Road -->
-                <div style="background: #FFFFFF; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-subtle);">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                        <span class="location-status-tag active">Group 02 &bull; East Ahmedabad</span>
-                        <span style="font-size: 12px; font-weight: 700; color: var(--accent-cocoa);">From ₹8,500/mo</span>
+        <!-- Block 2: Metro & Ring Road Connectivity -->
+        <div class="marian-feature-row reverse" style="margin-bottom: 0;">
+            <div class="marian-feature-card">
+                <span class="marian-eyebrow">Our Locations</span>
+                <h3>Metro &amp; Ring Road</h3>
+                <p>Stay 2 minutes away from Rabari Colony Metro Station, SP Ring Road Vastral, and Naroda Gam BRTS with fast daily commute across Ahmedabad.</p>
+                <button class="btn-secondary" onclick="openExploreMapModal()">View Map &rsaquo;</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Bhagwati PG Building" class="marian-feature-photo" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="marian-testimonial">
+        <div class="marian-title-wrap" style="margin-bottom: 24px;">
+            <span class="marian-watermark">Testimonial</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Resident Aarav Sharma" class="marian-testi-avatar" loading="lazy">
+        <p class="marian-testi-quote">
+            "Clean rooms, good home food, and very supportive management. Living near the metro station made my daily office commute effortless."
+        </p>
+        <div class="marian-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="marian-testi-author"><strong>Aarav Sharma</strong>, Resident at Vastral</div>
+    </section>
+
+    <!-- Our 3 Operating Branches (With Clean Google Maps) -->
+    <section id="locations" class="marian-branches-section">
+        <div class="marian-title-wrap">
+            <span class="marian-watermark">Our Branches</span>
+            <h2>Our Branches</h2>
+        </div>
+
+        <div class="marian-branches-grid">
+            <!-- Group 01 -->
+            <div class="marian-branch-card">
+                <div class="location-map-embed" style="margin: 0; border: 0; border-radius: 0; height: 190px;">
+                    <iframe title="Bhagwati PG Group 01 Map" src="https://maps.google.com/maps?q=Rabari+Colony+Metro+Station+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                </div>
+                <div class="marian-branch-body">
+                    <span class="marian-branch-tag">Group 01</span>
+                    <h3>Rabari Colony Metro</h3>
+                    <p>Opposite Metro Pillar 118, Rabari Colony Metro Station, Amraiwadi, Ahmedabad 380026.</p>
+                    <div class="marian-branch-actions">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+01+Rabari+Colony+Ahmedabad" target="_blank" rel="noopener" style="color: var(--accent-cocoa);">Directions &rarr;</a>
+                        <a href="javascript:void(0)" onclick="openVisitModal('rabari')" style="color: var(--text-heading);">Schedule Visit</a>
                     </div>
-                    <h3 style="font-size: 22px; margin-bottom: 8px;">PG in Vastral (SP Ring Road &amp; Odhav)</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
-                        Best PG in Vastral located near Nirant Cross Road and Sardar Patel Ring Road. Prime choice for corporate employees working in Odhav GIDC, Nikol, and Eastern Ahmedabad business parks.
-                    </p>
-                    <ul style="font-size: 12px; color: var(--text-heading); list-style: none; padding: 0; margin-bottom: 18px; line-height: 2;">
-                        <li>✓ 2 minutes drive to SP Ring Road &amp; Nikol</li>
-                        <li>✓ 5 minutes to Odhav GIDC industrial zone</li>
-                        <li>✓ Easy access to Nirant Cross Road AMTS bus connectivity</li>
-                    </ul>
-                    <a href="#locations" onclick="openExploreMapModal('group02')" style="font-size: 12px; font-weight: 700; color: var(--accent-cocoa); text-decoration: none;">View Vastral Map &amp; Navigation &rarr;</a>
                 </div>
+            </div>
 
-                <!-- Card 2: Naroda & Kathwada -->
-                <div style="background: #FFFFFF; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-subtle);">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                        <span class="location-status-tag active">Group 03 &bull; North-East</span>
-                        <span style="font-size: 12px; font-weight: 700; color: var(--accent-cocoa);">From ₹8,000/mo</span>
+            <!-- Group 02 -->
+            <div class="marian-branch-card">
+                <div class="location-map-embed" style="margin: 0; border: 0; border-radius: 0; height: 190px;">
+                    <iframe title="Bhagwati PG Group 02 Map" src="https://maps.google.com/maps?q=Nirant+Cross+Road+Vastral+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                </div>
+                <div class="marian-branch-body">
+                    <span class="marian-branch-tag">Group 02</span>
+                    <h3>Vastral, SP Ring Road</h3>
+                    <p>Near Nirant Cross Road &amp; Rajendra Park Road, SP Ring Road, Vastral, Ahmedabad 382418.</p>
+                    <div class="marian-branch-actions">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+02+Vastral+Ahmedabad" target="_blank" rel="noopener" style="color: var(--accent-cocoa);">Directions &rarr;</a>
+                        <a href="javascript:void(0)" onclick="openVisitModal('vastral')" style="color: var(--text-heading);">Schedule Visit</a>
                     </div>
-                    <h3 style="font-size: 22px; margin-bottom: 8px;">PG in Naroda (Galaxy Cinema &amp; BRTS)</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
-                        Best PG in Naroda situated directly on Naroda-Dehgam road next to Galaxy Cinema and Naroda Gam BRTS. Ideal for professionals in Naroda GIDC, Kathwada, and students near Krishna Nagar.
-                    </p>
-                    <ul style="font-size: 12px; color: var(--text-heading); list-style: none; padding: 0; margin-bottom: 18px; line-height: 2;">
-                        <li>✓ 1 minute walking distance to Naroda Gam BRTS Station</li>
-                        <li>✓ Landmark spot near Galaxy Cinema &amp; D-Mart Kathwada</li>
-                        <li>✓ Quick commute to Naroda GIDC &amp; Krishna Nagar GSRTC Bus Stand</li>
-                    </ul>
-                    <a href="#locations" onclick="openExploreMapModal('group03')" style="font-size: 12px; font-weight: 700; color: var(--accent-cocoa); text-decoration: none;">View Naroda Map &amp; Navigation &rarr;</a>
                 </div>
+            </div>
 
-                <!-- Card 3: Rabari Colony Metro -->
-                <div style="background: #FFFFFF; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-subtle);">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                        <span class="location-status-tag active">Group 01 &bull; Metro Line</span>
-                        <span style="font-size: 12px; font-weight: 700; color: var(--accent-cocoa);">From ₹8,000/mo</span>
+            <!-- Group 03 -->
+            <div class="marian-branch-card">
+                <div class="location-map-embed" style="margin: 0; border: 0; border-radius: 0; height: 190px;">
+                    <iframe title="Bhagwati PG Group 03 Map" src="https://maps.google.com/maps?q=Galaxy+Cinema+Naroda+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                </div>
+                <div class="marian-branch-body">
+                    <span class="marian-branch-tag">Group 03</span>
+                    <h3>Naroda, Galaxy Cinema</h3>
+                    <p>Near Galaxy Cinema &amp; Naroda Gam BRTS, Naroda-Dehgam Road, Naroda, Ahmedabad 382330.</p>
+                    <div class="marian-branch-actions">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+03+Naroda+Ahmedabad" target="_blank" rel="noopener" style="color: var(--accent-cocoa);">Directions &rarr;</a>
+                        <a href="javascript:void(0)" onclick="openVisitModal('naroda')" style="color: var(--text-heading);">Schedule Visit</a>
                     </div>
-                    <h3 style="font-size: 22px; margin-bottom: 8px;">PG in Rabari Colony (Metro Pillar 118)</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
-                        Best Metro-connected PG in Ahmedabad, directly opposite Pillar 118 at Rabari Colony Metro Station. Direct metro train access to Kalupur Central Railway Station, Gandhinagar, and West Ahmedabad.
-                    </p>
-                    <ul style="font-size: 12px; color: var(--text-heading); list-style: none; padding: 0; margin-bottom: 18px; line-height: 2;">
-                        <li>✓ 2 minutes walk to Rabari Colony Metro Station entrance</li>
-                        <li>✓ 10 minutes direct metro ride to Kalupur Railway Station</li>
-                        <li>✓ Walking distance to Amraiwadi, Khokhra, and Soni ni Chali</li>
-                    </ul>
-                    <a href="#locations" onclick="openExploreMapModal('group01')" style="font-size: 12px; font-weight: 700; color: var(--accent-cocoa); text-decoration: none;">View Metro Map &amp; Navigation &rarr;</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- What is Included (Facilities in Plain English) -->
-    <section id="facilities" class="amenities-section">
-        <div class="section-head">
-            <span class="section-eyebrow">All-in-One Rent</span>
-            <h2>Everything Included in Your Monthly Rent</h2>
-            <p>No extra bill for food, internet, or cleaning. Pay one simple rent every month and enjoy all facilities.</p>
-        </div>
+    <!-- 3-Photo Strip Above Footer -->
+    <div class="marian-gallery-strip">
+        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80" alt="Single AC Room" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Double Sharing Suite" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80" alt="Studio Room Balcony" loading="lazy">
+    </div>
 
-        <div class="amenities-grid">
-            <div class="amenity-card">
-                <div class="amenity-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-                </div>
-                <h4>3 Times Daily Homemade Food</h4>
-                <p>Fresh breakfast, wholesome lunch, and dinner prepared daily in our clean kitchen. Proper Gujarati and North Indian taste.</p>
-            </div>
-
-            <div class="amenity-card">
-                <div class="amenity-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="20" r="1"></circle></svg>
-                </div>
-                <h4>Free High-Speed Wi-Fi</h4>
-                <p>Fast optical fiber internet with routers on every floor. Smooth connection for study, video meetings, and YouTube.</p>
-            </div>
-
-            <div class="amenity-card">
-                <div class="amenity-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                </div>
-                <h4>Daily Room &amp; Bathroom Cleaning</h4>
-                <p>Our cleaning staff cleans rooms and bathrooms every day. Clean dustbins and mop floors so your room stays spotless.</p>
-            </div>
-
-            <div class="amenity-card">
-                <div class="amenity-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                </div>
-                <h4>24/7 Security &amp; CCTV</h4>
-                <p>CCTV cameras on all gates, hallways, and entrance doors. Safe and secure environment for both boys and girls.</p>
-            </div>
-
-            <div class="amenity-card">
-                <div class="amenity-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                </div>
-                <h4>100% Power Backup</h4>
-                <p>Generator backup ensures your lights, fans, mobile charging, and Wi-Fi continue running even during power cuts.</p>
-            </div>
-
-            <div class="amenity-card">
-                <div class="amenity-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-                </div>
-                <h4>Hot Water Geyser &amp; RO Water</h4>
-                <p>Pure chilled RO drinking water on every floor and instant hot water geysers in all attached washrooms.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Upcoming Locations in Amdavad -->
-    <section id="upcoming" class="upcoming-section">
-        <div class="section-head">
-            <span class="section-eyebrow">Expansion in Amdavad</span>
-            <h2>Opening Soon in New Areas of Ahmedabad</h2>
-            <p>We are opening new PGs in top locations of West and Central Ahmedabad. Pre-book your bed early before seats fill up.</p>
-        </div>
-
-        <div class="upcoming-grid">
-            <div class="upcoming-box">
-                <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" alt="CG Road PG" class="upcoming-img">
-                <div class="upcoming-content">
-                    <span class="location-status-tag upcoming">Opening Soon</span>
-                    <h3>CG Road, Navrangpura</h3>
-                    <p>Walk to colleges, coaching centers, and shopping markets. Very convenient central location.</p>
-                    <button class="btn-secondary" style="width: 100%; font-size: 11px; text-align: center;" onclick="openWaitlistModal('CG Road')">
-                        Pre-Book Bed &rarr;
-                    </button>
-                </div>
-            </div>
-
-            <div class="upcoming-box">
-                <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=800&q=80" alt="Thaltej PG" class="upcoming-img">
-                <div class="upcoming-content">
-                    <span class="location-status-tag upcoming">Opening Soon</span>
-                    <h3>Thaltej, SG Highway</h3>
-                    <p>Near Sindhu Bhavan Road &amp; SG Highway. Best for IT employees and corporate workers.</p>
-                    <button class="btn-secondary" style="width: 100%; font-size: 11px; text-align: center;" onclick="openWaitlistModal('Thaltej')">
-                        Pre-Book Bed &rarr;
-                    </button>
-                </div>
-            </div>
-
-            <div class="upcoming-box">
-                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Vastrapur PG" class="upcoming-img">
-                <div class="upcoming-content">
-                    <span class="location-status-tag upcoming">Opening Soon</span>
-                    <h3>Vastrapur Lake</h3>
-                    <p>Walkable to IIM Ahmedabad, Vastrapur Lake, and Alpha One Mall. Safe student locality.</p>
-                    <button class="btn-secondary" style="width: 100%; font-size: 11px; text-align: center;" onclick="openWaitlistModal('Vastrapur')">
-                        Pre-Book Bed &rarr;
-                    </button>
-                </div>
-            </div>
-
-            <div class="upcoming-box">
-                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" alt="Navrangpura PG" class="upcoming-img">
-                <div class="upcoming-content">
-                    <span class="location-status-tag upcoming">Opening Soon</span>
-                    <h3>Navrangpura University Area</h3>
-                    <p>Close to Commerce Six Roads and Gujarat University campus. Ideal for college students.</p>
-                    <button class="btn-secondary" style="width: 100%; font-size: 11px; text-align: center;" onclick="openWaitlistModal('Navrangpura')">
-                        Pre-Book Bed &rarr;
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Easy FAQ Section -->
-    <section id="faq" style="background: var(--bg-surface); border-top: 1px solid var(--border-light);">
-        <div class="section-head">
-            <span class="section-eyebrow">Clear Answers</span>
-            <h2>Common Questions Asked by Students &amp; Parents</h2>
-            <p>Everything you need to know before visiting our PG in Amdavad.</p>
-        </div>
-
-        <div class="faq-wrap">
-            <div class="faq-box open">
-                <div class="faq-question-btn" onclick="toggleFaq(this)">
-                    <span>Which is the best PG in Ahmedabad with food?</span>
-                    <span class="faq-chevron">&#9662;</span>
-                </div>
-                <div class="faq-answer-body">
-                    <strong>Ashro Living (Bhagwati PG Group)</strong> is rated among the best PGs in Ahmedabad with over 190+ verified reviews. We operate prime branches in Vastral (SP Ring Rd), Naroda (Galaxy Cinema &amp; BRTS), and Rabari Colony Metro. All room tariffs include 3 nutritious daily meals (fresh breakfast, lunch, dinner), 100 Mbps Wi-Fi, daily housekeeping, AC, and zero brokerage.
-                </div>
-            </div>
-
-            <div class="faq-box">
-                <div class="faq-question-btn" onclick="toggleFaq(this)">
-                    <span>Is there any brokerage or deposit in Bhagwati PG Group Ahmedabad?</span>
-                    <span class="faq-chevron">&#9662;</span>
-                </div>
-                <div class="faq-answer-body">
-                    There is strictly <strong>zero brokerage</strong>. You deal directly with our property manager. The security deposit is equal to 1 month rent and is <strong>100% refundable</strong> upon checkout with no hidden deductions.
-                </div>
-            </div>
-
-            <div class="faq-box">
-                <div class="faq-question-btn" onclick="toggleFaq(this)">
-                    <span>Are both Boys PG and Girls PG available with separate floors?</span>
-                    <span class="faq-chevron">&#9662;</span>
-                </div>
-                <div class="faq-answer-body">
-                    Yes. Bhagwati PG Group provides unisex co-living accommodations with strictly separate, secure floors for boys and girls, 24/7 CCTV surveillance, biometric entry, and resident wardens for complete peace of mind.
-                </div>
-            </div>
-
-            <div class="faq-box">
-                <div class="faq-question-btn" onclick="toggleFaq(this)">
-                    <span>What is the monthly rent for PG in Vastral, Naroda, and Rabari Colony Metro?</span>
-                    <span class="faq-chevron">&#9662;</span>
-                </div>
-                <div class="faq-answer-body">
-                    Monthly rent starts from <strong>₹8,000/month</strong> for double sharing rooms, <strong>₹12,500 – ₹14,500/month</strong> for private AC single rooms, up to <strong>₹18,500/month</strong> for studio rooms with private balconies. All prices include 3 meals a day, electricity backup, Wi-Fi, and daily housekeeping.
-                </div>
-            </div>
-
-            <div class="faq-box">
-                <div class="faq-question-btn" onclick="toggleFaq(this)">
-                    <span>What food is served in the daily meal menu?</span>
-                    <span class="faq-chevron">&#9662;</span>
-                </div>
-                <div class="faq-answer-body">
-                    We serve wholesome, freshly cooked food prepared in clean kitchens. Breakfast includes items like Methi Thepla, Poha, Idli Sambar, and hot tea/coffee. Lunch &amp; Dinner include fresh Phulkas/Rotis, seasonal Paneer/Vegetable sabzi, Gujarati/North Indian dal, steamed rice, green salad, and sweet desserts on weekends.
-                </div>
-            </div>
-
-            <div class="faq-box">
-                <div class="faq-question-btn" onclick="toggleFaq(this)">
-                    <span>Can I visit and inspect the PG rooms today?</span>
-                    <span class="faq-chevron">&#9662;</span>
-                </div>
-                <div class="faq-answer-body">
-                    Yes, walk-in visits are welcome daily between 9:00 AM to 8:00 PM! You can visit Group 01 (Rabari Colony Metro), Group 02 (Vastral), or Group 03 (Naroda). Call our manager directly on <strong>+91 98765 43210</strong> or tap "Book a Visit" to schedule your tour.
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Direct Contact & Owner Info -->
-    <section id="contact" style="background: var(--bg-primary); border-top: 1px solid var(--border-light);">
-        <div style="max-width: 1060px; margin: 0 auto; background: var(--bg-surface); padding: 44px; border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-medium); display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+    <!-- Dark Charcoal Footer -->
+    <footer id="contact" class="marian-footer">
+        <div class="marian-footer-grid">
             <div>
-                <span class="section-eyebrow">Direct Contact</span>
-                <h3 style="font-size: 32px; margin-bottom: 12px;">Call or Visit Us Directly</h3>
-                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px;">
-                    Have questions about room availability, prices, or need directions to our PG? Contact our manager directly. We speak Gujarati, Hindi, and English.
+                <span class="marian-footer-brand">Bhagwati PG</span>
+                <p style="font-size: 13px; line-height: 1.7; margin-bottom: 18px;">
+                    Clean, comfortable paying guest accommodation in Ahmedabad with home-cooked meals and zero brokerage.
                 </p>
-
-                <div style="display: flex; flex-direction: column; gap: 16px; font-size: 14px;">
-                    <div>
-                        <strong style="color: var(--text-heading);">Owner / Manager:</strong>
-                        <div style="color: var(--text-muted);">Admin &bull; Ashro Living</div>
-                    </div>
-                    <div>
-                        <strong style="color: var(--text-heading);">Direct Phone:</strong>
-                        <div><a href="tel:9876543210" style="color: var(--accent-cocoa); font-weight: 700; font-size: 16px;">+91 98765 43210</a></div>
-                    </div>
-                    <div>
-                        <strong style="color: var(--text-heading);">Email Address:</strong>
-                        <div><a href="mailto:vasudevahir21@gmail.com" style="color: var(--accent-cocoa); font-weight: 600;">vasudevahir21@gmail.com</a></div>
-                    </div>
-                    <div>
-                        <strong style="color: var(--text-heading);">PG Branches in Amdavad:</strong>
-                        <div style="color: var(--text-muted);">1. Vastral (SP Ring Road) &bull; 2. Naroda (Galaxy Cinema) &bull; 3. Rabari Colony (Metro Pillar 118)</div>
-                    </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="tel:9876543210" style="color: #FFF; font-size: 12px; border: 1px solid #333; padding: 6px 12px; border-radius: 3px;">Call</a>
+                    <a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color: #FFF; font-size: 12px; border: 1px solid #333; padding: 6px 12px; border-radius: 3px;">WhatsApp</a>
                 </div>
             </div>
 
             <div>
-                <form onsubmit="handleInquirySubmit(event)">
-                    <div class="form-group">
-                        <label>Your Name *</label>
-                        <input type="text" id="inqName" required placeholder="e.g. Rahul Patel">
-                    </div>
-                    <div class="form-group">
-                        <label>Mobile Number *</label>
-                        <input type="tel" id="inqPhone" required placeholder="9876543210">
-                    </div>
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" id="inqEmail" placeholder="rahul@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label>Select PG Location</label>
-                        <select id="inqCampus">
-                            <option value="Vastral">Vastral PG (Near SP Ring Road)</option>
-                            <option value="Naroda">Naroda PG (Near Galaxy Cinema)</option>
-                            <option value="Rabari Colony">Rabari Colony PG (Near Metro)</option>
-                            <option value="CG Road (Opening Soon)">CG Road (Opening Soon)</option>
-                            <option value="Thaltej (Opening Soon)">Thaltej (Opening Soon)</option>
-                            <option value="Vastrapur (Opening Soon)">Vastrapur (Opening Soon)</option>
-                            <option value="Navrangpura (Opening Soon)">Navrangpura (Opening Soon)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Your Message</label>
-                        <textarea id="inqMessage" rows="3" required placeholder="Tell us your move-in date and if you need Single or Sharing room..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary" style="width: 100%;">Send Inquiry &rarr;</button>
-                </form>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#rooms">Our Rooms</a></li>
+                    <li><a href="#locations">Our Branches</a></li>
+                    <li><a href="javascript:void(0)" onclick="openAuthModal()">Resident &amp; Admin Login</a></li>
+                </ul>
             </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand-col">
-                <span class="brand-logo" style="color: var(--bg-primary);">Ashro Living</span>
-                <p>Simple, comfortable, and affordable Paying Guest (PG) living for students and young working professionals in Amdavad. Homely food, fast Wi-Fi, and clean rooms.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Our 3 PGs in Amdavad</h4>
+            <div>
+                <h4>Reservations</h4>
                 <ul>
-                    <li><a href="#locations">Vastral PG (SP Ring Road)</a></li>
-                    <li><a href="#locations">Naroda PG (Galaxy Cinema)</a></li>
-                    <li><a href="#locations">Rabari Colony PG (Near Metro)</a></li>
-                    <li><a href="#facilities">Facilities Included</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Opening Soon</h4>
-                <ul>
-                    <li><a href="#upcoming">CG Road PG</a></li>
-                    <li><a href="#upcoming">Thaltej PG (SG Highway)</a></li>
-                    <li><a href="#upcoming">Vastrapur PG (Lake Area)</a></li>
-                    <li><a href="#upcoming">Navrangpura PG (University)</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Manager Contact</h4>
-                <ul>
-                    <li><a href="tel:9876543210">Call: 9876543210</a></li>
+                    <li><a href="tel:9876543210">Tel: +91 98765 43210</a></li>
                     <li><a href="mailto:vasudevahir21@gmail.com">vasudevahir21@gmail.com</a></li>
-                    <li>Amdavad, Gujarat</li>
-                    <li><a href="javascript:void(0)" onclick="openAuthModal()" style="color: var(--accent-mocha); font-weight: 600;">Sign In to Portal &rarr;</a></li>
+                    <li><a href="javascript:void(0)" onclick="openVisitModal()">Book a PG Visit</a></li>
                 </ul>
+            </div>
+
+            <div>
+                <h4>Our Locations</h4>
+                <p style="font-size: 13px; line-height: 1.7; margin-bottom: 14px;">
+                    Rabari Colony Metro (Group 01)<br>
+                    Vastral SP Ring Road (Group 02)<br>
+                    Naroda Galaxy Cinema (Group 03)
+                </p>
+                <button class="btn-primary" style="width: 100%; padding: 10px; font-size: 12px;" onclick="openExploreMapModal()">View on Google Maps</button>
             </div>
         </div>
-        <div class="footer-bottom-line">
-            <p>&copy; 2026 Ashro Living. All rights reserved.</p>
-            <p>Ahmedabad, Gujarat &bull; Owner: Admin (9876543210)</p>
+
+        <div class="marian-footer-bottom">
+            <span>Copyright &copy; 2026 Bhagwati PG Group (Ashro Living). All rights reserved.</span>
+            <span>Ahmedabad, Gujarat</span>
         </div>
     </footer>
-
-    <!-- Floating WhatsApp Action -->
-    <a href="https://wa.me/919876543210?text=Hello%20Ashro%20Living,%20I%20want%20to%20know%20about%20PG%20rooms%20in%20Amdavad." target="_blank" rel="noopener" class="whatsapp-float">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.071.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.392-10.416c-5.514 0-10 4.486-10 10 0 1.761.458 3.418 1.258 4.869l-1.332 4.869 4.997-1.31c1.401.761 3.003 1.196 4.704 1.196 5.514 0 10-4.486 10-10s-4.486-10-10-10z"/></svg>
-        <span>WhatsApp: 9876543210</span>
-    </a>
 
     <!-- ================= MODALS ================= -->
 
@@ -880,7 +495,7 @@
         <div class="modal-card" style="max-width: 440px;">
             <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
             <div style="text-align: center; margin-bottom: 22px;">
-                <span class="brand-logo" style="font-size: 26px;">Ashro Living</span>
+                <span class="brand-logo" style="font-size: 26px;">Bhagwati PG</span>
                 <h3 id="authModalTitle" style="font-size: 22px; margin-top: 6px; margin-bottom: 2px;">Sign In</h3>
                 <p id="authModalSubtitle" style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">Enter your email &amp; password to access your dashboard.</p>
             </div>
@@ -1067,13 +682,13 @@
             <!-- Tab Switcher -->
             <div class="map-modal-tabs" style="display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px;">
                 <button class="category-pill active" id="mapTab01" onclick="switchMapBranch('group01')">
-                    📍 Group 01 (Rabari Colony Metro)
+                    Group 01 (Rabari Colony Metro)
                 </button>
                 <button class="category-pill" id="mapTab02" onclick="switchMapBranch('group02')">
-                    📍 Group 02 (Vastral)
+                    Group 02 (Vastral)
                 </button>
                 <button class="category-pill" id="mapTab03" onclick="switchMapBranch('group03')">
-                    📍 Group 03 (Naroda)
+                    Group 03 (Naroda)
                 </button>
             </div>
 
