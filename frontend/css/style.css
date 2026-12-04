@@ -1390,7 +1390,7 @@ footer {
     margin-left: 32px;
     border-radius: 4px;
     box-shadow: var(--shadow-medium);
-    animation: heartbeat 2.8s ease-in-out infinite;
+    animation: heartbeat 1s infinite alternate;
 }
 
 .marian-about-badge strong {
@@ -1473,16 +1473,22 @@ footer {
 
 .marian-room-card {
     background: #FFFFFF;
-    border: 1px solid #EEEEEE;
-    border-radius: 4px;
+    border: 1px solid transparent;
+    border-radius: 5px;
     overflow: hidden;
-    transition: var(--transition);
+    box-shadow: 1.395px 19.951px 38px 0px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease-out 0s;
     cursor: pointer;
 }
 
 .marian-room-card:hover {
+    border-color: #c4c4c4;
     box-shadow: var(--shadow-medium);
     transform: translateY(-4px);
+}
+
+.marian-room-card:hover .marian-room-body h3 {
+    color: var(--accent-mocha);
 }
 
 .marian-room-img-wrap {
@@ -1495,11 +1501,12 @@ footer {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.55s ease;
+    transform: rotate(0deg) scale(1);
+    transition: all 0.6s ease-out 0s;
 }
 
 .marian-room-card:hover .marian-room-img {
-    transform: scale(1.06);
+    transform: rotate(1deg) scale(1.1);
 }
 
 .marian-room-body {
@@ -1781,6 +1788,7 @@ footer {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     width: 100%;
+    overflow: hidden;
 }
 
 .marian-gallery-strip img {
@@ -1788,6 +1796,11 @@ footer {
     height: 220px;
     object-fit: cover;
     display: block;
+    transition: transform 0.6s ease-out 0s;
+}
+
+.marian-gallery-strip img:hover {
+    transform: scale(1.05);
 }
 
 /* Dark Charcoal Footer */
