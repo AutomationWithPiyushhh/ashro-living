@@ -263,12 +263,17 @@
 
     <!-- Hero Section -->
     <section class="marian-hero">
-        <h1>TOP PG IN AHMEDABAD</h1>
-        <p class="marian-hero-sub">Bhagwati PG Group</p>
+        <div class="marian-hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85');"></div>
+        <div class="marian-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85');"></div>
+        <div class="marian-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=85');"></div>
+        <div class="marian-hero-content">
+            <h1 id="heroSlideTitle">TOP PG IN AHMEDABAD</h1>
+            <p class="marian-hero-sub" id="heroSlideSub">Bhagwati PG Group</p>
+        </div>
         <div class="marian-hero-dots">
-            <span class="active"></span>
-            <span></span>
-            <span></span>
+            <span class="active" onclick="goToHeroSlide(0)"></span>
+            <span onclick="goToHeroSlide(1)"></span>
+            <span onclick="goToHeroSlide(2)"></span>
         </div>
     </section>
 
@@ -299,7 +304,7 @@
     </div>
 
     <!-- About Section -->
-    <section id="about" class="marian-about">
+    <section id="about" class="marian-about marian-reveal">
         <div class="marian-about-media">
             <div class="marian-about-gold-box"></div>
             <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80" alt="Bhagwati PG Living Room" class="marian-about-img" loading="lazy">
@@ -361,17 +366,26 @@
     </section>
 
     <!-- Testimonial Section -->
-    <section class="marian-testimonial">
+    <section class="marian-testimonial marian-reveal">
         <div class="marian-title-wrap" style="margin-bottom: 24px;">
             <span class="marian-watermark">Testimonial</span>
         </div>
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Resident Aarav Sharma" class="marian-testi-avatar" loading="lazy">
-        <p class="marian-testi-quote">
-            "Clean rooms, good home food, and very supportive management. Living near the metro station made my daily office commute effortless."
-        </p>
-        <div class="marian-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="marian-testi-author"><strong>Aarav Sharma</strong>, Resident at Vastral</div>
+        <div class="marian-testi-slider">
+            <button type="button" class="marian-testi-arrow" onclick="changeTestimonial(-1)" aria-label="Previous testimonial">&lsaquo;</button>
+            <div class="marian-testi-slide" id="testiSlideContent">
+                <img id="testiAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Resident" class="marian-testi-avatar" loading="lazy">
+                <p class="marian-testi-quote" id="testiQuote">
+                    "Clean rooms, good home food, and very supportive management. Living near the metro station made my daily office commute effortless."
+                </p>
+                <div class="marian-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="marian-testi-author" id="testiAuthor"><strong>Aarav Sharma</strong>, Resident at Vastral</div>
+            </div>
+            <button type="button" class="marian-testi-arrow" onclick="changeTestimonial(1)" aria-label="Next testimonial">&rsaquo;</button>
+        </div>
     </section>
+
+    <!-- Scroll to Top Button -->
+    <button type="button" id="scrollUpBtn" class="marian-scroll-up" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">&#8593;</button>
 
     <!-- Our 3 Operating Branches (With Clean Google Maps) -->
     <section id="locations" class="marian-branches-section">

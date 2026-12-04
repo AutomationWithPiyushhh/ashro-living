@@ -141,7 +141,9 @@ function renderRooms(rooms) {
     container.innerHTML = rooms.map(room => {
         return `
             <div class="marian-room-card" data-id="${room.id}" onclick="openRoomDetails(${room.id})">
-                <img src="${room.cover_image}" alt="${room.name}" class="marian-room-img" loading="lazy">
+                <div class="marian-room-img-wrap">
+                    <img src="${room.cover_image}" alt="${room.name}" class="marian-room-img" loading="lazy">
+                </div>
                 <div class="marian-room-body">
                     <h3>${room.name}</h3>
                     <div class="marian-room-meta">
@@ -727,3 +729,104 @@ function switchMapBranch(groupKey) {
     if (addrEl) addrEl.textContent = data.address;
     if (linkEl) linkEl.href = data.mapLink;
 }
+
+// Marian Hero Slider
+const heroSlidesContent = [
+    { title: "TOP PG IN AHMEDABAD", sub: "Bhagwati PG Group" },
+    { title: "VASTRAL • NARODA • METRO", sub: "Furnished AC Rooms & Homemade Food" },
+    { title: "COMFORT FROM DAY ONE", sub: "Zero Brokerage & 24/7 Security" }
+];
+let currentHeroSlide = 0;
+
+function goToHeroSlide(index) {
+    const slides = document.querySelectorAll('.marian-hero-slide');
+    const dots = document.querySelectorAll('.marian-hero-dots span');
+    const titleEl = document.getElementById('heroSlideTitle');
+    const subEl = document.getElementById('heroSlideSub');
+    if (!slides.length) return;
+
+    currentHeroSlide = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentHeroSlide));
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentHeroSlide));
+
+    if (titleEl && subEl && heroSlidesContent[currentHeroSlide]) {
+        titleEl.style.animation = 'none';
+        subEl.style.animation = 'none';
+        void titleEl.offsetWidth;
+        titleEl.textContent = heroSlidesContent[currentHeroSlide].title;
+        subEl.textContent = heroSlidesContent[currentHeroSlide].sub;
+        titleEl.style.animation = 'fadeInUp 0.8s ease both';
+        subEl.style.animation = 'fadeInDown 0.8s ease 0.15s both';
+    }
+}
+
+setInterval(() => {
+    if (document.querySelectorAll('.marian-hero-slide').length) {
+        goToHeroSlide(currentHeroSlide + 1);
+    }
+}, 5500);
+
+// Marian Testimonial Carousel
+const testimonialsData = [
+    {
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        quote: "\"Clean rooms, good home food, and very supportive management. Living near the metro station made my daily office commute effortless.\"",
+        author: "<strong>Aarav Sharma</strong>, Resident at Vastral"
+    },
+    {
+        avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
+        quote: "\"Very safe environment for students. Rooms are cleaned every day, Wi-Fi is fast, and there was zero brokerage when I moved in.\"",
+        author: "<strong>Kavya Patel</strong>, Student at Naroda"
+    },
+    {
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+        quote: "\"Two minutes walk from Rabari Colony Metro. Best value PG in East Ahmedabad with proper Gujarati and North Indian meals.\"",
+        author: "<strong>Hardik Shah</strong>, Resident at Rabari Colony"
+    }
+];
+let currentTestiIdx = 0;
+
+function changeTestimonial(delta) {
+    const slide = document.getElementById('testiSlideContent');
+    if (!slide) return;
+    slide.style.opacity = '0';
+    setTimeout(() => {
+        currentTestiIdx = (currentTestiIdx + delta + testimonialsData.length) % testimonialsData.length;
+        const item = testimonialsData[currentTestiIdx];
+        const av = document.getElementById('testiAvatar');
+        const qt = document.getElementById('testiQuote');
+        const au = document.getElementById('testiAuthor');
+        if (av) av.src = item.avatar;
+        if (qt) qt.textContent = item.quote;
+        if (au) au.innerHTML = item.author;
+        slide.style.opacity = '1';
+    }, 200);
+}
+
+// Scroll Reveal & Scroll-to-Top Button
+document.addEventListener('DOMContentLoaded', () => {
+    const revealEls = document.querySelectorAll('.marian-reveal, .marian-feature-row, .marian-branch-card');
+    if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => {
+            el.classList.add('marian-reveal');
+            obs.observe(el);
+        });
+    } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const scrollBtn = document.getElementById('scrollUpBtn');
+    if (scrollBtn) {
+        window.addEventListener('scroll', () => {
+            scrollBtn.classList.toggle('show', window.scrollY > 400);
+        }, { passive: true });
+    }
+});
