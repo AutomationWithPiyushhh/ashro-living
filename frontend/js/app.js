@@ -681,21 +681,21 @@ function closeModal(modalId) {
 // Interactive Google Map Explorer for Bhagwati PG Group 01, 02, 03
 const mapBranchData = {
     group01: {
-        title: "Bhagwati PG Group 01 — Rabari Colony Metro",
-        address: "Opposite Metro Pillar 118, Rabari Colony Metro Station, Amraiwadi, Khokhra (380026)",
-        embedUrl: "https://maps.google.com/maps?q=Rabari+Colony+Metro+Station+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed",
+        title: "Bhagwati PG Group 01 — Rabari Colony",
+        address: "Rabari Vas, Metro Station, 113, Rabari Colony, Ahmedabad, Gujarat 380026 • Tel: 089800 09475",
+        embedUrl: "https://maps.google.com/maps?q=Bhagwati+PG+Group+01+Rabari+Colony+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+01+Rabari+Colony+Ahmedabad"
     },
     group02: {
-        title: "Bhagwati PG Group 02 — Vastral Branch",
-        address: "Near Nirant Cross Road & Rajendra Park Road, SP Ring Road, Vastral (382418)",
-        embedUrl: "https://maps.google.com/maps?q=Nirant+Cross+Road+Vastral+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed",
+        title: "Bhagwati PG Group 02 — Vastral",
+        address: "Metro Station, B-21, New Gajendra Society, near Vastral, Ahmedabad, Gujarat 382418 • Tel: 089800 09475",
+        embedUrl: "https://maps.google.com/maps?q=Bhagwati+PG+Group+02+Vastral+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+02+Vastral+Ahmedabad"
     },
     group03: {
-        title: "Bhagwati PG Group 03 — Naroda Branch",
-        address: "Near Galaxy Cinema & Naroda Gam BRTS, Naroda-Dehgam Road, Kathwada, Naroda (382330)",
-        embedUrl: "https://maps.google.com/maps?q=Galaxy+Cinema+Naroda+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed",
+        title: "Bhagwati PG Group 03 — Naroda",
+        address: "Near Jain Derasar, Surdhara Society, Naroda, Ahmedabad, Gujarat 382330 • Tel: 089800 09473",
+        embedUrl: "https://maps.google.com/maps?q=Bhagwati+PG+Group+03+Naroda+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Bhagwati+PG+Group+03+Naroda+Ahmedabad"
     }
 };

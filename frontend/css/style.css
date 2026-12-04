@@ -1600,11 +1600,31 @@ footer {
 
 /* Testimonial */
 .marian-testimonial {
-    padding: 60px 8% 80px;
+    padding: 80px 8% 80px;
     text-align: center;
     max-width: 860px;
     margin: 0 auto;
     position: relative;
+}
+
+.marian-testimonial .marian-title-wrap {
+    margin-bottom: 10px;
+    padding-top: 0;
+}
+
+.marian-testimonial .marian-watermark {
+    top: -54px;
+}
+
+.marian-testi-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 22px;
+    display: block;
+    position: relative;
+    z-index: 2;
 }
 
 .marian-testi-slider {
