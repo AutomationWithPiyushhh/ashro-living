@@ -538,8 +538,43 @@ function openReserveModal(roomId) {
         `;
     }
 
+    // Pre-fill guest details if signed in
+    const loggedUser = AuthService.getCurrentUser();
+    if (loggedUser) {
+        const gn = document.getElementById('reserveGuestName');
+        const ge = document.getElementById('reserveGuestEmail');
+        const gp = document.getElementById('reserveGuestPhone');
+        if (gn && !gn.value) gn.value = loggedUser.name || '';
+        if (ge && !ge.value) ge.value = loggedUser.email || '';
+        if (gp && !gp.value) gp.value = loggedUser.phone || '';
+    }
+
+    const upiPhoneEl = document.getElementById('reserveUpiPhone');
+    if (upiPhoneEl) {
+        const isNaroda = (room.property_area || '').toLowerCase().includes('naroda');
+        upiPhoneEl.textContent = isNaroda ? '089800 09473 (Naroda Branch)' : '089800 09475 (Rabari Colony / Vastral)';
+    }
+
     updateReservePricing();
+    toggleReservePaymentMode();
     modal.classList.add('active');
+}
+
+function toggleReservePaymentMode() {
+    const modeEl = document.getElementById('reservePaymentMode');
+    const upiBox = document.getElementById('upiPaymentBox');
+    const utrInput = document.getElementById('reserveUtrInput');
+    const btn = document.getElementById('reserveSubmitBtn');
+    if (!modeEl) return;
+
+    const isUpi = modeEl.value === 'upi';
+    if (upiBox) upiBox.style.display = isUpi ? 'block' : 'none';
+    if (utrInput) utrInput.required = isUpi;
+    if (btn) {
+        btn.innerHTML = isUpi
+            ? 'Submit UPI Reference &amp; Confirm Room &rarr;'
+            : 'Confirm Room Reservation &rarr;';
+    }
 }
 
 function updateReservePricing() {
@@ -604,6 +639,15 @@ async function handleReserveSubmit(e) {
         monthlyRent -= discount;
     }
 
+    const paymentMode = document.getElementById('reservePaymentMode')?.value || 'pay_at_pg';
+    const utrVal = (document.getElementById('reserveUtrInput')?.value || '').trim();
+    const isUpi = paymentMode === 'upi';
+
+    if (isUpi && utrVal.length < 6) {
+        showToast('Please enter a valid UPI Transaction / UTR ID', 'error');
+        return;
+    }
+
     const user = AuthService.getCurrentUser();
     const payload = {
         user_id: user ? user.id : null,
@@ -616,7 +660,9 @@ async function handleReserveSubmit(e) {
         monthly_rent: monthlyRent,
         security_deposit: monthlyRent,
         discount_applied: discount,
-        token_amount_paid: 2000.0,
+        token_amount_paid: isUpi ? 2000.0 : 0.0,
+        payment_method: isUpi ? `UPI (UTR: ${utrVal})` : 'Pay at PG',
+        special_requests: isUpi ? `UPI UTR Reference: ${utrVal}` : 'Token payment scheduled at PG check-in',
         meal_plan_included: true
     };
 

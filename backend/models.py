@@ -239,7 +239,13 @@ def create_booking(data):
     with get_db() as conn:
         cursor = conn.cursor()
 
-        # If user_id not explicitly passed, match existing resident by email if present
+        # Validate user_id exists in users table (prevents stale localStorage FK errors)
+        if user_id is not None:
+            cursor.execute("SELECT id FROM users WHERE id = ?;", (user_id,))
+            if not cursor.fetchone():
+                user_id = None
+
+        # If user_id not explicitly passed or stale, match existing resident by email if present
         if not user_id and data.get('guest_email'):
             cursor.execute("SELECT id FROM users WHERE lower(email) = lower(?);", (data['guest_email'].strip(),))
             u_row = cursor.fetchone()
@@ -270,10 +276,14 @@ def create_booking(data):
         # Create token fee invoice when linked to a resident account
         if user_id is not None:
             inv_ref = f"INV-{datetime.now().year}-{random.randint(1000, 9999)}"
+            pay_method = data.get('payment_method') or ('UPI Transfer' if token_paid > 0 else 'Pay at PG')
+            inv_status = 'Paid' if token_paid > 0 else 'Pending'
+            inv_amount = token_paid if token_paid > 0 else 2000.0
+            paid_dt = datetime.now().strftime("%Y-%m-%d") if token_paid > 0 else None
             cursor.execute("""
                 INSERT INTO invoices (invoice_number, booking_id, user_id, title, amount, due_date, paid_date, payment_method, status)
-                VALUES (?, ?, ?, 'Token Advance Booking Deposit', ?, ?, ?, 'Instant Online Payment', 'Paid');
-            """, (inv_ref, booking_id, user_id, token_paid, data['move_in_date'], datetime.now().strftime("%Y-%m-%d")))
+                VALUES (?, ?, ?, 'Token Advance Booking Deposit', ?, ?, ?, ?, ?);
+            """, (inv_ref, booking_id, user_id, inv_amount, data['move_in_date'], paid_dt, pay_method, inv_status))
 
         # If bed allocated, mark occupied and decrement available_beds
         if bed_id:

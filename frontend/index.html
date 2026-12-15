@@ -674,10 +674,29 @@
                     </div>
                 </div>
 
-                <div id="reservePriceBreakdown" style="background: var(--sand-glow); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 20px;"></div>
+                <div id="reservePriceBreakdown" style="background: var(--sand-glow); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 16px;"></div>
 
-                <button type="submit" class="btn-primary" style="width: 100%;">
-                    Pay ₹2,000 Advance Token &amp; Confirm Room &rarr;
+                <div class="form-group">
+                    <label>Advance Token Payment Option *</label>
+                    <select id="reservePaymentMode" onchange="toggleReservePaymentMode()">
+                        <option value="pay_at_pg">Reserve Now &amp; Pay ₹2,000 at PG / During Visit</option>
+                        <option value="upi">Pay ₹2,000 Now via UPI (GPay / PhonePe / Paytm)</option>
+                    </select>
+                </div>
+
+                <div id="upiPaymentBox" style="display: none; background: #FAF8F5; border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 16px; font-size: 13px;">
+                    <div style="font-weight: 700; color: var(--text-heading); margin-bottom: 6px;">Pay ₹2,000 via UPI / GPay / PhonePe</div>
+                    <div style="color: var(--text-muted); margin-bottom: 10px;">
+                        Send ₹2,000 to <strong id="reserveUpiPhone" style="color: var(--text-heading);">089800 09475</strong> and enter your 12-digit UTR / Transaction ID below:
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>UPI Transaction / UTR Reference *</label>
+                        <input type="text" id="reserveUtrInput" placeholder="e.g. 412389012345">
+                    </div>
+                </div>
+
+                <button type="submit" id="reserveSubmitBtn" class="btn-primary" style="width: 100%;">
+                    Confirm Room Reservation &rarr;
                 </button>
             </form>
         </div>

@@ -197,5 +197,19 @@ class TestAshroLivingCore(unittest.TestCase):
         invoices = models.get_user_invoices(new_user['id'])
         self.assertEqual(len(invoices), 0, "New user must not have any invoices by default")
 
+    def test_booking_with_stale_user_id(self):
+        booking = models.create_booking({
+            "user_id": 99999,
+            "room_id": 1,
+            "guest_name": "Stale Session Guest",
+            "guest_email": "stale@test.com",
+            "guest_phone": "9876500000",
+            "move_in_date": "2026-12-31",
+            "tenure_months": 6,
+            "token_amount_paid": 0.0
+        })
+        self.assertIsNotNone(booking['id'])
+        self.assertIsNone(booking['user_id'])
+
 if __name__ == '__main__':
     unittest.main()
