@@ -53,6 +53,8 @@ def create_user(name, email, password, phone="", role="resident"):
             VALUES (?, ?, ?, ?, ?, 'Pending', ?);
         """, (name.strip(), email, password, phone.strip(), role, default_avatar))
         user_id = cursor.lastrowid
+        # Link any prior guest bookings made with this email
+        cursor.execute("UPDATE bookings SET user_id = ? WHERE user_id IS NULL AND lower(guest_email) = ?;", (user_id, email))
         conn.commit()
         return get_user_by_id(user_id)
 
@@ -224,7 +226,7 @@ def generate_booking_ref():
 
 def create_booking(data):
     ref = generate_booking_ref()
-    user_id = data.get('user_id', 1) # Default demo resident if not provided
+    user_id = data.get('user_id')
     room = get_room_by_id(data['room_id'])
     if not room:
         raise ValueError("Room not found")
@@ -236,6 +238,13 @@ def create_booking(data):
 
     with get_db() as conn:
         cursor = conn.cursor()
+
+        # If user_id not explicitly passed, match existing resident by email if present
+        if not user_id and data.get('guest_email'):
+            cursor.execute("SELECT id FROM users WHERE lower(email) = lower(?);", (data['guest_email'].strip(),))
+            u_row = cursor.fetchone()
+            if u_row:
+                user_id = u_row['id']
 
         # Find first available bed
         cursor.execute("SELECT id FROM beds WHERE room_id = ? AND status = 'Available' LIMIT 1;", (room['id'],))
@@ -258,16 +267,23 @@ def create_booking(data):
         ))
         booking_id = cursor.lastrowid
 
-        # Create token fee invoice
-        inv_ref = f"INV-{datetime.now().year}-{random.randint(1000, 9999)}"
-        cursor.execute("""
-            INSERT INTO invoices (invoice_number, booking_id, user_id, title, amount, due_date, paid_date, payment_method, status)
-            VALUES (?, ?, ?, 'Token Advance Booking Deposit', ?, ?, ?, 'Instant Online Payment', 'Paid');
-        """, (inv_ref, booking_id, user_id, token_paid, data['move_in_date'], datetime.now().strftime("%Y-%m-%d")))
+        # Create token fee invoice when linked to a resident account
+        if user_id is not None:
+            inv_ref = f"INV-{datetime.now().year}-{random.randint(1000, 9999)}"
+            cursor.execute("""
+                INSERT INTO invoices (invoice_number, booking_id, user_id, title, amount, due_date, paid_date, payment_method, status)
+                VALUES (?, ?, ?, 'Token Advance Booking Deposit', ?, ?, ?, 'Instant Online Payment', 'Paid');
+            """, (inv_ref, booking_id, user_id, token_paid, data['move_in_date'], datetime.now().strftime("%Y-%m-%d")))
 
-        # If bed allocated, mark occupied
+        # If bed allocated, mark occupied and decrement available_beds
         if bed_id:
             cursor.execute("UPDATE beds SET status = 'Occupied', current_tenant_id = ? WHERE id = ?;", (user_id, bed_id))
+        cursor.execute("""
+            UPDATE rooms
+            SET available_beds = CASE WHEN available_beds > 0 THEN available_beds - 1 ELSE 0 END,
+                status = CASE WHEN available_beds <= 1 THEN 'Waitlist' ELSE status END
+            WHERE id = ?;
+        """, (room['id'],))
 
         cursor.execute("""
             SELECT b.*, r.name as room_name, p.name as property_name, p.full_address
@@ -281,10 +297,13 @@ def create_booking(data):
 def get_bookings(user_id=None):
     query = """
         SELECT b.*, r.name as room_name, r.cover_image as room_image, r.room_type,
-               p.name as property_name, p.full_address as property_address, p.area as property_area
+               r.size_sqft, r.washroom_type,
+               p.name as property_name, p.slug as property_slug, p.full_address as property_address, p.area as property_area,
+               bd.bed_number as bed_number
         FROM bookings b
         JOIN rooms r ON b.room_id = r.id
         JOIN properties p ON b.property_id = p.id
+        LEFT JOIN beds bd ON b.bed_id = bd.id
     """
     params = []
     if user_id:

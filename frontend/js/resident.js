@@ -2,6 +2,8 @@
 
 let currentResident = null;
 let residentState = {
+    bookings: [],
+    activeBooking: null,
     invoices: [],
     tickets: [],
     meals: [],
@@ -80,7 +82,8 @@ function switchTab(tabName, clickedEl) {
 async function loadResidentData() {
     if (!currentResident) return;
     try {
-        const [invoices, tickets, meals, notices, kycRes] = await Promise.all([
+        const [bookings, invoices, tickets, meals, notices, kycRes] = await Promise.all([
+            AshroAPI.get('/resident/bookings', { user_id: currentResident.id }).catch(() => []),
             AshroAPI.get('/resident/invoices', { user_id: currentResident.id }),
             AshroAPI.get('/resident/tickets', { user_id: currentResident.id }),
             AshroAPI.get('/resident/meals'),
@@ -88,12 +91,15 @@ async function loadResidentData() {
             AshroAPI.get('/resident/kyc', { user_id: currentResident.id }).catch(() => null)
         ]);
 
+        residentState.bookings = bookings || [];
+        residentState.activeBooking = residentState.bookings.find(b => b.status === 'Active' || b.status === 'Confirmed') || residentState.bookings[0] || null;
         residentState.invoices = invoices;
         residentState.tickets = tickets;
         residentState.meals = meals;
         residentState.notices = notices;
         residentState.kyc = kycRes ? (kycRes.data || kycRes) : null;
 
+        renderStayOverview();
         renderInvoices();
         renderTickets();
         renderMeals();
@@ -102,6 +108,120 @@ async function loadResidentData() {
     } catch (err) {
         console.error('Error loading resident portal data:', err);
         showToast('Unable to load resident data', 'error');
+    }
+}
+
+function renderStayOverview() {
+    const roomCard = document.getElementById('stayRoomCard');
+    const wifiCard = document.getElementById('stayWifiCard');
+    const managerCard = document.getElementById('stayManagerCard');
+    const b = residentState.activeBooking;
+
+    if (!b) {
+        if (roomCard) {
+            roomCard.innerHTML = `
+                <div class="portal-box-header">
+                    <h3>Your Room &amp; Bed Status</h3>
+                    <span class="status-badge pending">Not Allocated</span>
+                </div>
+                <div style="background: var(--sand-glow); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 24px; text-align: center;">
+                    <h4 style="font-size: 20px; margin-bottom: 8px; color: var(--text-heading);">No Room Allocated Yet</h4>
+                    <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; max-width: 440px; margin: 0 auto 20px;">
+                        Welcome, ${currentResident.name}. You do not have an active room booking yet. Reserve a room from our catalog or complete your Digital KYC while our manager assigns your bed.
+                    </p>
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        <a href="/#rooms" class="btn-primary" style="padding: 10px 20px; font-size: 12px;">Browse Available Rooms &rarr;</a>
+                        <button class="btn-secondary" style="padding: 10px 18px; font-size: 12px;" onclick="switchTab('kyc')">Complete Digital KYC</button>
+                    </div>
+                </div>
+            `;
+        }
+        if (wifiCard) {
+            wifiCard.innerHTML = `
+                <h4 style="font-size: 18px; margin-bottom: 10px;">High-Speed Wi-Fi Details</h4>
+                <div style="background: var(--bg-secondary); padding: 14px; border-radius: var(--radius-xs); border: 1px solid var(--border-light); font-size: 13px; color: var(--text-muted);">
+                    Wi-Fi credentials are unlocked once your room booking is confirmed and checked in.
+                </div>
+            `;
+        }
+        return;
+    }
+
+    const effectiveRent = b.monthly_rent || 0;
+    const discountNote = b.discount_applied > 0
+        ? `<span style="font-size: 11px; font-weight: 500; color: var(--accent-cocoa);">(${formatINR(b.discount_applied)} long-stay discount applied)</span>`
+        : '';
+
+    if (roomCard) {
+        roomCard.innerHTML = `
+            <div class="portal-box-header">
+                <h3>Your Allocated Room &amp; Bed</h3>
+                <span class="status-badge paid">${b.status} &bull; ${b.tenure_months} Months</span>
+            </div>
+
+            <div style="display: flex; gap: 18px; margin-bottom: 24px; align-items: center; background: var(--bg-secondary); padding: 18px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+                <img src="${b.room_image || 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=400&q=75&fm=webp'}" alt="${b.room_name}" style="width: 120px; height: 90px; object-fit: cover; border-radius: 4px;">
+                <div>
+                    <h4 style="font-size: 20px; color: var(--text-heading); margin-bottom: 2px;">${b.room_name}</h4>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">${b.bed_number || 'Bed Assignment Pending'} &bull; ${b.washroom_type || 'Attached Bathroom'} &bull; ${b.size_sqft || 200} sq.ft</p>
+                    <div style="font-size: 15px; font-weight: 700; color: var(--text-heading);">
+                        ${formatINR(effectiveRent)} / month ${discountNote}
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; gap: 12px;">
+                    <span style="color: var(--text-muted);">Booking Reference:</span>
+                    <strong>${b.booking_reference}</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; gap: 12px;">
+                    <span style="color: var(--text-muted);">PG Branch &amp; Address:</span>
+                    <strong style="text-align: right;">${b.property_name} &bull; ${b.property_address}</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                    <span style="color: var(--text-muted);">Move-in Date:</span>
+                    <strong>${b.move_in_date}</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                    <span style="color: var(--text-muted);">Stay Duration:</span>
+                    <strong>${b.tenure_months} Months</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                    <span style="color: var(--text-muted);">Security Deposit:</span>
+                    <strong>${formatINR(b.security_deposit)} (Refundable upon checkout)</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-muted);">Main Door Access:</span>
+                    <strong style="color: var(--accent-cocoa);">${b.status === 'Active' ? 'Active & Working' : 'Activated at Check-In'}</strong>
+                </div>
+            </div>
+        `;
+    }
+
+    const areaKey = (b.property_area || 'Vastral').replace(/\s+/g, '');
+    if (wifiCard) {
+        wifiCard.innerHTML = `
+            <h4 style="font-size: 18px; margin-bottom: 12px;">High-Speed Wi-Fi Details</h4>
+            <div style="background: var(--bg-secondary); padding: 14px; border-radius: var(--radius-xs); border: 1px solid var(--border-light); font-size: 13px; margin-bottom: 10px;">
+                <div style="margin-bottom: 6px;"><strong>Wi-Fi Name:</strong> <code>Bhagwati_${areaKey}_WiFi</code></div>
+                <div><strong>Password:</strong> <code>BhagwatiPG2026</code></div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">Unlimited high-speed fiber internet across your branch floor and study area.</p>
+        `;
+    }
+
+    const isNaroda = (b.property_area || '').toLowerCase().includes('naroda');
+    const branchPhone = isNaroda ? '089800 09473' : '089800 09475';
+    if (managerCard) {
+        managerCard.innerHTML = `
+            <h4 style="font-size: 18px; margin-bottom: 12px;">Branch Manager Contact</h4>
+            <div style="font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+                <div><strong>Branch:</strong> ${b.property_name}</div>
+                <div><strong>Direct Phone:</strong> <a href="tel:+91${branchPhone.replace(/\s+/g, '').replace(/^0/, '')}">${branchPhone}</a></div>
+                <div><strong>Email:</strong> vasudevahir21@gmail.com</div>
+            </div>
+        `;
     }
 }
 
@@ -235,7 +355,7 @@ async function handleRaiseTicketSubmit(e) {
     e.preventDefault();
     const payload = {
         user_id: currentResident.id,
-        room_id: 1,
+        room_id: residentState.activeBooking ? residentState.activeBooking.room_id : null,
         category: document.getElementById('ticketCategory').value,
         priority: document.getElementById('ticketPriority').value,
         title: document.getElementById('ticketTitle').value,

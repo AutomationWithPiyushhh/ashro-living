@@ -604,7 +604,9 @@ async function handleReserveSubmit(e) {
         monthlyRent -= discount;
     }
 
+    const user = AuthService.getCurrentUser();
     const payload = {
+        user_id: user ? user.id : null,
         room_id: parseInt(document.getElementById('reserveRoomId').value),
         guest_name: document.getElementById('reserveGuestName').value,
         guest_email: document.getElementById('reserveGuestEmail').value,

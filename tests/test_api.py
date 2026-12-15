@@ -189,5 +189,13 @@ class TestAshroLivingCore(unittest.TestCase):
             content = f.read()
             self.assertIn("Sitemap:", content)
 
+    def test_new_user_has_no_default_room(self):
+        new_user = models.create_user("Rohan Desai", "rohan.new@test.com", "pass123", "9876543211")
+        self.assertIsNotNone(new_user['id'])
+        bookings = models.get_bookings(user_id=new_user['id'])
+        self.assertEqual(len(bookings), 0, "New user must not have any room allocated by default")
+        invoices = models.get_user_invoices(new_user['id'])
+        self.assertEqual(len(invoices), 0, "New user must not have any invoices by default")
+
 if __name__ == '__main__':
     unittest.main()
