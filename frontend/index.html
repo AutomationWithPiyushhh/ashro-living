@@ -230,12 +230,19 @@
     }
     </script>
 
+    <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=75&fm=webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+
+    <!-- Preloader Curtain -->
+    <div id="preloader-active" class="marian-preloader">
+        <div class="marian-preloader-ring"></div>
+        <div class="marian-preloader-text">Bhagwati PG</div>
+    </div>
 
     <!-- Navigation Header -->
     <header>
@@ -263,9 +270,9 @@
 
     <!-- Hero Section -->
     <section class="marian-hero">
-        <div class="marian-hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85');"></div>
-        <div class="marian-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85');"></div>
-        <div class="marian-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=85');"></div>
+        <div class="marian-hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=75&fm=webp');"></div>
+        <div class="marian-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1280&q=75&fm=webp');"></div>
+        <div class="marian-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1280&q=75&fm=webp');"></div>
         <div class="marian-hero-content">
             <h1 id="heroSlideTitle">TOP PG IN AHMEDABAD</h1>
             <p class="marian-hero-sub" id="heroSlideSub">Bhagwati PG Group</p>
@@ -307,9 +314,9 @@
     <section id="about" class="marian-about marian-reveal">
         <div class="marian-about-media">
             <div class="marian-about-gold-box"></div>
-            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80" alt="Bhagwati PG Living Room" class="marian-about-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=75&fm=webp" alt="Bhagwati PG Living Room" class="marian-about-img" loading="lazy" decoding="async">
             <div class="marian-about-badge">
-                <strong>3 Operating Branches<br>in Ahmedabad</strong>
+                <strong><span class="marian-count" data-target="3">3</span> Operating Branches<br>in Ahmedabad</strong>
             </div>
         </div>
 
@@ -344,7 +351,7 @@
     <section id="dining" class="marian-feature-wrap">
         <!-- Block 1: Homemade Meals -->
         <div class="marian-feature-row">
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80" alt="Homemade Meals Dining" class="marian-feature-photo" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=75&fm=webp" alt="Homemade Meals Dining" class="marian-feature-photo" loading="lazy" decoding="async">
             <div class="marian-feature-card">
                 <span class="marian-eyebrow">Our Dining</span>
                 <h3>Homemade Meals</h3>
@@ -361,7 +368,7 @@
                 <p>Stay 2 minutes away from Rabari Colony Metro Station, SP Ring Road Vastral, and Naroda Gam BRTS with fast daily commute across Ahmedabad.</p>
                 <button class="btn-secondary" onclick="openExploreMapModal()">View Map &rsaquo;</button>
             </div>
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Bhagwati PG Building" class="marian-feature-photo" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=75&fm=webp" alt="Bhagwati PG Building" class="marian-feature-photo" loading="lazy" decoding="async">
         </div>
     </section>
 
@@ -373,7 +380,7 @@
         <div class="marian-testi-slider">
             <button type="button" class="marian-testi-arrow" onclick="changeTestimonial(-1)" aria-label="Previous testimonial">&lsaquo;</button>
             <div class="marian-testi-slide" id="testiSlideContent">
-                <img id="testiAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Resident" class="marian-testi-avatar" loading="lazy">
+                <img id="testiAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=75&fm=webp" alt="Resident" class="marian-testi-avatar" loading="lazy" decoding="async">
                 <p class="marian-testi-quote" id="testiQuote">
                     "Clean rooms, good home food, and very supportive management. Living near the metro station made my daily office commute effortless."
                 </p>
@@ -398,7 +405,7 @@
             <!-- Group 01 -->
             <div class="marian-branch-card">
                 <div class="location-map-embed" style="margin: 0; border: 0; border-radius: 0; height: 190px;">
-                    <iframe title="Bhagwati PG Group 01 Map" src="https://maps.google.com/maps?q=Bhagwati+PG+Group+01+Rabari+Colony+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                    <iframe class="deferred-map-iframe" title="Bhagwati PG Group 01 Map" data-src="https://maps.google.com/maps?q=Bhagwati+PG+Group+01+Rabari+Colony+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
                 </div>
                 <div class="marian-branch-body">
                     <span class="marian-branch-tag">Group 01</span>
@@ -414,7 +421,7 @@
             <!-- Group 02 -->
             <div class="marian-branch-card">
                 <div class="location-map-embed" style="margin: 0; border: 0; border-radius: 0; height: 190px;">
-                    <iframe title="Bhagwati PG Group 02 Map" src="https://maps.google.com/maps?q=Bhagwati+PG+Group+02+Vastral+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                    <iframe class="deferred-map-iframe" title="Bhagwati PG Group 02 Map" data-src="https://maps.google.com/maps?q=Bhagwati+PG+Group+02+Vastral+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
                 </div>
                 <div class="marian-branch-body">
                     <span class="marian-branch-tag">Group 02</span>
@@ -430,7 +437,7 @@
             <!-- Group 03 -->
             <div class="marian-branch-card">
                 <div class="location-map-embed" style="margin: 0; border: 0; border-radius: 0; height: 190px;">
-                    <iframe title="Bhagwati PG Group 03 Map" src="https://maps.google.com/maps?q=Bhagwati+PG+Group+03+Naroda+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                    <iframe class="deferred-map-iframe" title="Bhagwati PG Group 03 Map" data-src="https://maps.google.com/maps?q=Bhagwati+PG+Group+03+Naroda+Ahmedabad&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
                 </div>
                 <div class="marian-branch-body">
                     <span class="marian-branch-tag">Group 03</span>

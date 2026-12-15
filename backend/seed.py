@@ -40,7 +40,7 @@ def seed_database():
                 "Metro Station, B-21, New Gajendra Society, near Vastral, Vastral, Ahmedabad, Gujarat 382418",
                 "Unisex / Separate Floors",
                 32,
-                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80",
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=75&fm=webp",
                 "Bhagwati PG Group 02 located at B-21, New Gajendra Society near Vastral Metro Station. Open 24 hours. Direct transport to Odhav GIDC, Nikol, and ring road offices. Contact: 089800 09475.",
                 json.dumps([
                     "Free High-Speed Wi-Fi",
@@ -62,7 +62,7 @@ def seed_database():
                 "Near Jain Derasar, Surdhara Society, Naroda, Ahmedabad, Gujarat 382330",
                 "Unisex / Separate Floors",
                 28,
-                "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80",
+                "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1280&q=75&fm=webp",
                 "Bhagwati PG Group 03 located near Jain Derasar, Surdhara Society, Naroda. Open 24 hours. Close to Naroda GIDC, Krishna Nagar GSRTC Bus Stand, and Kathwada Rd. Contact: 089800 09473.",
                 json.dumps([
                     "Free High-Speed Wi-Fi",
@@ -82,7 +82,7 @@ def seed_database():
                 "Rabari Vas, Metro Station, 113, Rabari Colony, Ahmedabad, Gujarat 380026",
                 "Unisex / Separate Floors",
                 24,
-                "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=80",
+                "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1280&q=75&fm=webp",
                 "Bhagwati PG Group 01 located at Rabari Vas, 113, near Rabari Colony Metro Station. Open 24 hours. Direct metro line to Kalupur Railway Station, Gandhinagar, and West Ahmedabad. Contact: 089800 09475.",
                 json.dumps([
                     "2 Minutes Walk to Metro Station",
@@ -103,7 +103,7 @@ def seed_database():
                 "Off CG Road, Near Municipal Market, Navrangpura / CG Road, Amdavad 380009",
                 "Unisex",
                 40,
-                "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1920&q=80",
+                "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1280&q=75&fm=webp",
                 "Opening soon in the heart of Ahmedabad on CG Road. Walkable to colleges, coaching institutes, and offices.",
                 json.dumps(["AC Rooms", "Attached Washrooms", "Food Included", "Wi-Fi"]),
                 "Upcoming"
@@ -116,7 +116,7 @@ def seed_database():
                 "Near Sindhu Bhavan Road & SG Highway, Thaltej, Amdavad 380059",
                 "Unisex",
                 36,
-                "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1920&q=80",
+                "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1280&q=75&fm=webp",
                 "Opening soon near Sindhu Bhavan Road and SG Highway. Ideal for corporate employees working on SG Highway.",
                 json.dumps(["AC Rooms", "Attached Washrooms", "Food Included", "Wi-Fi"]),
                 "Upcoming"
@@ -129,7 +129,7 @@ def seed_database():
                 "Near Vastrapur Lake, Vastrapur, Amdavad 380015",
                 "Unisex",
                 30,
-                "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1920&q=80",
+                "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1280&q=75&fm=webp",
                 "Opening soon near Vastrapur Lake, IIM Ahmedabad, and Alpha One Mall. Great for students and young working professionals.",
                 json.dumps(["AC Rooms", "Attached Washrooms", "Food Included", "Wi-Fi"]),
                 "Upcoming"
@@ -142,7 +142,7 @@ def seed_database():
                 "Near Commerce Six Roads, Navrangpura, Amdavad 380009",
                 "Unisex",
                 26,
-                "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1920&q=80",
+                "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1280&q=75&fm=webp",
                 "Opening soon near Commerce Six Roads and Gujarat University campus. Perfect for college students.",
                 json.dumps(["AC Rooms", "Attached Washrooms", "Food Included", "Wi-Fi"]),
                 "Upcoming"
@@ -170,7 +170,7 @@ def seed_database():
                 "resident",
                 "Verified",
                 "Rajesh Sharma (Father) — 9876543210",
-                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=75&fm=webp"
             ),
             (
                 "Admin",
@@ -180,7 +180,7 @@ def seed_database():
                 "admin",
                 "Verified",
                 "Owner Direct — 9876543210",
-                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=75&fm=webp"
             ),
             (
                 "Kavya Patel",
@@ -190,7 +190,7 @@ def seed_database():
                 "resident",
                 "Verified",
                 "Hitesh Patel — 9876543210",
-                "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
+                "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=75&fm=webp"
             )
         ]
 
@@ -346,10 +346,10 @@ def seed_database():
                 "Attached Bathroom",
                 1,
                 1,
-                "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=640&q=75&fm=webp",
                 json.dumps([
-                    "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
-                    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                    "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=640&q=75&fm=webp",
+                    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=640&q=75&fm=webp"
                 ]),
                 "A private room for 1 person with comfortable bed, attached bathroom with hot water geyser, dedicated study table and chair, personal wardrobe with lock, and split AC.",
                 json.dumps(["Single Bed with Soft Mattress", "Attached Bathroom with Geyser", "Study Table and Chair", "Split AC", "Personal Lockable Wardrobe", "Free High-Speed Wi-Fi"]),
@@ -370,9 +370,9 @@ def seed_database():
                 "Attached Bathroom",
                 0,
                 1,
-                "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=640&q=75&fm=webp",
                 json.dumps([
-                    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+                    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=640&q=75&fm=webp"
                 ]),
                 "Spacious room for 2 people. Each person gets a separate bed, personal study desk, and separate wardrobe with lock. Includes attached washroom and AC.",
                 json.dumps(["2 Separate Single Beds", "Attached Bathroom with Hot Water", "Separate Wardrobe for Each Person", "2 Study Desks", "Split AC"]),
@@ -393,9 +393,9 @@ def seed_database():
                 "Attached Bathroom",
                 1,
                 1,
-                "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=640&q=75&fm=webp",
                 json.dumps([
-                    "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80"
+                    "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=640&q=75&fm=webp"
                 ]),
                 "Large private room with a private balcony, mini sofa seating, small fridge access, attached bathroom, and smart TV.",
                 json.dumps(["Double Bed", "Private Balcony with Open View", "Attached Bathroom", "Mini Fridge Access", "Smart TV", "Split AC"]),
@@ -416,9 +416,9 @@ def seed_database():
                 "Attached Bathroom",
                 1,
                 1,
-                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=640&q=75&fm=webp",
                 json.dumps([
-                    "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"
+                    "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=640&q=75&fm=webp"
                 ]),
                 "Private single room located near Galaxy Cinema on Naroda-Dehgam road. Comes with attached washroom, balcony, AC, and study table.",
                 json.dumps(["Single Bed with Mattress", "Attached Bathroom with Geyser", "Study Table", "Personal Cupboard", "Split AC"]),
@@ -439,9 +439,9 @@ def seed_database():
                 "Attached Bathroom",
                 0,
                 1,
-                "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=640&q=75&fm=webp",
                 json.dumps([
-                    "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                    "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=640&q=75&fm=webp"
                 ]),
                 "Comfortable 2 sharing room with 2 separate beds, separate wardrobes, attached bathroom, and Wi-Fi. All meals included in rent.",
                 json.dumps(["2 Single Beds", "Attached Bathroom", "2 Lockable Wardrobes", "Study Tables", "Wi-Fi"]),
@@ -462,9 +462,9 @@ def seed_database():
                 "Attached Bathroom",
                 1,
                 1,
-                "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=640&q=75&fm=webp",
                 json.dumps([
-                    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+                    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=640&q=75&fm=webp"
                 ]),
                 "Just 2 minutes from Rabari Colony Metro Station. Quick access to railway station and city center. Single room with attached bathroom and balcony.",
                 json.dumps(["Single Bed", "Attached Bathroom", "Balcony View", "Study Table", "Fast Wi-Fi"]),

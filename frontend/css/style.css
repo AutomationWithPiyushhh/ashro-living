@@ -105,7 +105,9 @@ a {
 header {
     position: sticky;
     top: 0;
-    background-color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -113,6 +115,12 @@ header {
     z-index: 1000;
     border-bottom: 1px solid var(--border-light);
     box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+header.scrolled {
+    padding: 12px 8%;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
 }
 
 .brand-wrapper {
@@ -175,17 +183,36 @@ header {
     letter-spacing: 0.3px;
     border: 1px solid var(--accent-mocha);
     cursor: pointer;
-    transition: var(--transition);
+    transition: all 0.3s ease-out;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-cocoa);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.5, 1.6, 0.4, 0.7);
+    z-index: -1;
+}
+
+.btn-primary:hover::before {
+    transform: scaleX(1);
 }
 
 .btn-primary:hover {
-    background-color: var(--accent-cocoa);
     border-color: var(--accent-cocoa);
     color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(220, 167, 58, 0.25);
 }
 
 .btn-secondary {
@@ -198,15 +225,32 @@ header {
     font-weight: 600;
     letter-spacing: 0.3px;
     cursor: pointer;
-    transition: var(--transition);
+    transition: all 0.3s ease-out;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-mocha);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.5, 1.6, 0.4, 0.7);
+    z-index: -1;
+}
+
+.btn-secondary:hover::before {
+    transform: scaleX(1);
 }
 
 .btn-secondary:hover {
-    background-color: var(--accent-mocha);
     color: #FFFFFF;
 }
 
@@ -1050,12 +1094,12 @@ footer {
     position: relative;
     padding: 36px;
     border: 1px solid var(--border-light);
-    animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: modalIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes modalIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: scale(0.94) translateY(16px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .modal-close {
@@ -1228,8 +1272,48 @@ footer {
 }
 
 /* ==========================================================================
-   MARIAN HOSPITALITY LANDING LAYOUT
+   MARIAN HOSPITALITY LANDING LAYOUT & PLAN 2 MOTION
    ========================================================================== */
+.marian-preloader {
+    position: fixed;
+    inset: 0;
+    background: #FFFFFF;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.marian-preloader.done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.marian-preloader-ring {
+    width: 44px;
+    height: 44px;
+    border: 2px solid #F0EAE0;
+    border-top-color: var(--accent-mocha);
+    border-radius: 50%;
+    animation: marianSpin 0.8s linear infinite;
+}
+
+@keyframes marianSpin {
+    to { transform: rotate(360deg); }
+}
+
+.marian-preloader-text {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-heading);
+    letter-spacing: 1px;
+}
+
 .marian-hero {
     position: relative;
     min-height: 540px;
@@ -1249,12 +1333,14 @@ footer {
     background-size: cover;
     background-position: center;
     opacity: 0;
-    transition: opacity 0.9s ease;
+    transform: scale(1);
+    transition: opacity 0.9s ease, transform 7s ease-out;
     z-index: 1;
 }
 
 .marian-hero-slide.active {
     opacity: 1;
+    transform: scale(1.06);
 }
 
 .marian-hero-slide::after {
@@ -1336,6 +1422,12 @@ footer {
     align-items: flex-end;
     position: relative;
     z-index: 20;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.marian-booking-bar:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.14);
 }
 
 /* About Section */
@@ -1477,14 +1569,14 @@ footer {
     border-radius: 5px;
     overflow: hidden;
     box-shadow: 1.395px 19.951px 38px 0px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease-out 0s;
+    transition: transform 0.25s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out;
     cursor: pointer;
+    will-change: transform;
 }
 
 .marian-room-card:hover {
     border-color: #c4c4c4;
-    box-shadow: var(--shadow-medium);
-    transform: translateY(-4px);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.11);
 }
 
 .marian-room-card:hover .marian-room-body h3 {
@@ -1494,6 +1586,14 @@ footer {
 .marian-room-img-wrap {
     overflow: hidden;
     height: 240px;
+    background: linear-gradient(90deg, #F5F2EC 25%, #EDE7DD 50%, #F5F2EC 75%);
+    background-size: 200% 100%;
+    animation: imgShimmer 1.4s infinite linear;
+}
+
+@keyframes imgShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
 .marian-room-img {
@@ -1502,7 +1602,15 @@ footer {
     object-fit: cover;
     display: block;
     transform: rotate(0deg) scale(1);
-    transition: all 0.6s ease-out 0s;
+    transition: transform 0.6s ease-out 0s, opacity 0.4s ease;
+}
+
+.marian-room-img.img-fade {
+    opacity: 0;
+}
+
+.marian-room-img.img-fade.loaded {
+    opacity: 1;
 }
 
 .marian-room-card:hover .marian-room-img {

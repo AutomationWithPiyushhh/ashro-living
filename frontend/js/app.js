@@ -138,11 +138,14 @@ function renderRooms(rooms) {
         return;
     }
 
-    container.innerHTML = rooms.map(room => {
+    container.innerHTML = rooms.map((room, idx) => {
+        const fastImg = (room.cover_image || '')
+            .replace(/w=\d+/g, 'w=640')
+            .replace(/q=\d+/g, 'q=75') + (String(room.cover_image).includes('unsplash.com') && !String(room.cover_image).includes('fm=webp') ? '&fm=webp' : '');
         return `
-            <div class="marian-room-card" data-id="${room.id}" onclick="openRoomDetails(${room.id})">
+            <div class="marian-room-card marian-reveal" style="transition-delay: ${Math.min(idx * 80, 320)}ms;" data-id="${room.id}" onclick="openRoomDetails(${room.id})">
                 <div class="marian-room-img-wrap">
-                    <img src="${room.cover_image}" alt="${room.name}" class="marian-room-img" loading="lazy">
+                    <img src="${fastImg}" alt="${room.name}" class="marian-room-img img-fade" loading="lazy" decoding="async" onload="this.classList.add('loaded')">
                 </div>
                 <div class="marian-room-body">
                     <h3>${room.name}</h3>
@@ -154,6 +157,8 @@ function renderRooms(rooms) {
             </div>
         `;
     }).join('');
+
+    initRoomCardsMotion();
 }
 
 // Filter Actions
@@ -769,17 +774,17 @@ setInterval(() => {
 // Marian Testimonial Carousel
 const testimonialsData = [
     {
-        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=75&fm=webp",
         quote: "\"Clean rooms, good home food, and very supportive management. Living near the metro station made my daily office commute effortless.\"",
         author: "<strong>Aarav Sharma</strong>, Resident at Vastral"
     },
     {
-        avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
+        avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=75&fm=webp",
         quote: "\"Very safe environment for students. Rooms are cleaned every day, Wi-Fi is fast, and there was zero brokerage when I moved in.\"",
         author: "<strong>Kavya Patel</strong>, Student at Naroda"
     },
     {
-        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=75&fm=webp",
         quote: "\"Two minutes walk from Rabari Colony Metro. Best value PG in East Ahmedabad with proper Gujarati and North Indian meals.\"",
         author: "<strong>Hardik Shah</strong>, Resident at Rabari Colony"
     }
@@ -803,8 +808,68 @@ function changeTestimonial(delta) {
     }, 200);
 }
 
-// Scroll Reveal & Scroll-to-Top Button
+// Plan 2: 3D Tilt & Staggered Reveal for Dynamic Room Cards
+function initRoomCardsMotion() {
+    const cards = document.querySelectorAll('.marian-room-card');
+    if (!cards.length) return;
+
+    // Ensure cached images fade in immediately
+    cards.forEach(card => {
+        const img = card.querySelector('.img-fade');
+        if (img && img.complete) img.classList.add('loaded');
+    });
+
+    // Observe room cards for staggered entrance
+    if ('IntersectionObserver' in window) {
+        const roomObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    roomObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        cards.forEach(c => roomObs.observe(c));
+    } else {
+        cards.forEach(c => c.classList.add('is-visible'));
+    }
+
+    // Subtle pointer 3D tilt on desktop hover
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!supportsHover || prefersReduced) return;
+
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotX = (-y * 5).toFixed(2);
+            const rotY = (x * 5).toFixed(2);
+            card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
+}
+
+// Plan 2: Preloader, Sticky Header, Scroll Reveal, Counters & Deferred Maps
 document.addEventListener('DOMContentLoaded', () => {
+    // 1. Preloader Curtain Fade
+    const preloader = document.getElementById('preloader-active');
+    if (preloader) {
+        const hidePreloader = () => preloader.classList.add('done');
+        window.addEventListener('load', () => setTimeout(hidePreloader, 180));
+        setTimeout(hidePreloader, 750);
+    }
+
+    // 2. Staggered Scroll Reveal for Static Sections & Branch Cards
+    const branchCards = document.querySelectorAll('.marian-branch-card');
+    branchCards.forEach((c, idx) => {
+        c.style.transitionDelay = `${idx * 100}ms`;
+    });
+
     const revealEls = document.querySelectorAll('.marian-reveal, .marian-feature-row, .marian-branch-card');
     if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -823,10 +888,57 @@ document.addEventListener('DOMContentLoaded', () => {
         revealEls.forEach(el => el.classList.add('is-visible'));
     }
 
-    const scrollBtn = document.getElementById('scrollUpBtn');
-    if (scrollBtn) {
-        window.addEventListener('scroll', () => {
-            scrollBtn.classList.toggle('show', window.scrollY > 400);
-        }, { passive: true });
+    // 3. Animated Number Counter
+    const counters = document.querySelectorAll('.marian-count[data-target]');
+    if (counters.length && 'IntersectionObserver' in window) {
+        const countObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-target'), 10) || 3;
+                let current = 0;
+                const step = () => {
+                    current += 1;
+                    el.textContent = current;
+                    if (current < target) {
+                        setTimeout(step, 140);
+                    }
+                };
+                el.textContent = '0';
+                setTimeout(step, 150);
+                countObs.unobserve(el);
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => countObs.observe(c));
     }
+
+    // 4. Deferred Lazy-Load for Embedded Google Maps
+    const deferredMaps = document.querySelectorAll('iframe.deferred-map-iframe[data-src]');
+    if (deferredMaps.length) {
+        if ('IntersectionObserver' in window) {
+            const mapObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const iframe = entry.target;
+                        if (!iframe.src && iframe.dataset.src) {
+                            iframe.src = iframe.dataset.src;
+                        }
+                        mapObs.unobserve(iframe);
+                    }
+                });
+            }, { rootMargin: '400px 0px' });
+            deferredMaps.forEach(m => mapObs.observe(m));
+        } else {
+            deferredMaps.forEach(m => { if (!m.src && m.dataset.src) m.src = m.dataset.src; });
+        }
+    }
+
+    // 5. Sticky Header Shrink & Scroll-to-Top Button
+    const header = document.querySelector('header');
+    const scrollBtn = document.getElementById('scrollUpBtn');
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (header) header.classList.toggle('scrolled', y > 60);
+        if (scrollBtn) scrollBtn.classList.toggle('show', y > 400);
+    }, { passive: true });
 });
